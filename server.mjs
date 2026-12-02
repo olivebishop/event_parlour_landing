@@ -56,6 +56,7 @@ const REDIRECTS = [
   { source: /^\/roadmap(\/.*)?$/, destination: `${APP_URL}/roadmap$1` },
   { source: /^\/about(\/.*)?$/, destination: `${APP_URL}/legal/about` },
   { source: /^\/legal(\/.*)?$/, destination: `${APP_URL}/legal$1` },
+  { source: /^\/wrapped$/, destination: `${APP_URL}/wrapped` },
   { source: /^\/sign-?in(\/.*)?$/, destination: `${APP_URL}/auth/sign-in` },
   { source: /^\/sign-?up(\/.*)?$/, destination: `${APP_URL}/auth/sign-up` },
   // Old dynamic OG image routes → the static PNGs that replaced them.
