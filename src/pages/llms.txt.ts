@@ -35,6 +35,8 @@ export const GET: APIRoute = () => {
     `- [Event Parlour app](${APP_URL}/): browse events and buy tickets`,
     `- [Create an organizer account](${APP_URL}/auth/sign-up): list an event and sell tickets`,
     `- [Pricing](${APP_URL}/pricing): platform fees and payouts`,
+    `- [Blog](${APP_URL}/blogs): guides on ticketing, M-PESA, check-in and running events in Kenya`,
+    `- [Blog RSS feed](${APP_URL}/blogs/rss.xml): every article in full, newest first`,
     `- [Product agent view](${APP_URL}/.md): fees, workspaces and organizer tools in Markdown`,
     "",
     "## FAQ",
