@@ -74,14 +74,26 @@ const SECURITY_HEADERS = {
 const IMMUTABLE = "public, max-age=31536000, immutable"
 const STATIC_ASSET = /\.(svg|jpg|jpeg|png|webp|avif|ico|woff2)$/
 
-function cacheControlFor(pathname) {
-  if (pathname.startsWith("/og/")) return "public, max-age=86400, stale-while-revalidate=604800"
-  if (pathname.startsWith("/_astro/") || pathname.startsWith("/images/")) return IMMUTABLE
-  if (STATIC_ASSET.test(pathname)) return IMMUTABLE
-  return null
+const CLIENT_DIR = new URL("./dist/client/", import.meta.url)
+
+// A missing asset must not get the year-long header, or Cloudflare keeps
+// serving the 404 after the file is deployed.
+const MISSING_ASSET = "public, max-age=60"
+const assetExists = (pathname) => {
+  try {
+    return existsSync(new URL(`.${decodeURIComponent(pathname)}`, CLIENT_DIR))
+  } catch {
+    return false
+  }
 }
 
-const CLIENT_DIR = new URL("./dist/client/", import.meta.url)
+function cacheControlFor(pathname) {
+  if (pathname.startsWith("/og/")) return "public, max-age=86400, stale-while-revalidate=604800"
+  if (pathname.startsWith("/_astro/") || pathname.startsWith("/images/") || STATIC_ASSET.test(pathname)) {
+    return assetExists(pathname) ? IMMUTABLE : MISSING_ASSET
+  }
+  return null
+}
 const hasMarkdownTwin = (mdPath) => existsSync(new URL(`.${mdPath}`, CLIENT_DIR))
 
 function appendVary(res, value) {
