@@ -43,6 +43,9 @@ const REDIRECTS = [
   { source: /^\/features\/instant-payouts$/, destination: "/features/pricing" },
   // Old marketing paths that 404 today but still appear in Search Console.
   // Events browse/tickets live on the product app homepage (app /events 404s).
+  // A shared event link keeps its event: the app redirects /events/CODE to
+  // the organizer's canonical page. Only the bare list goes to the app home.
+  { source: /^\/events\/([^/]+)\/?$/, destination: `${APP_URL}/events/$1` },
   { source: /^\/events(?:\/.*)?$/, destination: `${APP_URL}/` },
   { source: /^\/event(?:\/.*)?$/, destination: `${APP_URL}/` },
   { source: /^\/marketplace(?:\/.*)?$/, destination: `${APP_URL}/` },
@@ -57,6 +60,10 @@ const REDIRECTS = [
   { source: /^\/about(\/.*)?$/, destination: `${APP_URL}/legal/about` },
   { source: /^\/legal(\/.*)?$/, destination: `${APP_URL}/legal$1` },
   { source: /^\/wrapped$/, destination: `${APP_URL}/wrapped` },
+  // App pages that Search Console found as 404s on www.
+  { source: /^\/event-ticketing-kenya$/, destination: `${APP_URL}/event-ticketing-kenya` },
+  { source: /^\/(brand|pitch-deck|partnership)$/, destination: `${APP_URL}/$1` },
+  { source: /^\/docs(\/.*)?$/, destination: `${APP_URL}/docs$1` },
   { source: /^\/sign-?in(\/.*)?$/, destination: `${APP_URL}/auth/sign-in` },
   { source: /^\/sign-?up(\/.*)?$/, destination: `${APP_URL}/auth/sign-up` },
   // Old dynamic OG image routes → the static PNGs that replaced them.
@@ -99,6 +106,19 @@ const hasMarkdownTwin = (mdPath) => existsSync(new URL(`.${mdPath}`, CLIENT_DIR)
 function appendVary(res, value) {
   const current = res.getHeader("Vary")
   res.setHeader("Vary", current ? `${current}, ${value}` : value)
+}
+
+const directoryTwinCache = new Map()
+/** True when /x is built as x.html and an x/ folder also exists. */
+function hasDirectoryTwin(pathname) {
+  if (directoryTwinCache.has(pathname)) return directoryTwinCache.get(pathname)
+  const rel = pathname.replace(/^\/+/, "")
+  const result =
+    !rel.includes("..") &&
+    existsSync(new URL(`${rel}.html`, CLIENT_DIR)) &&
+    existsSync(new URL(`${rel}/`, CLIENT_DIR))
+  directoryTwinCache.set(pathname, result)
+  return result
 }
 
 function redirect(res, location) {
@@ -189,6 +209,12 @@ const server = createServer(async (req, res) => {
       // Canonical origin, not the Host header (may be internal behind a load balancer).
       return sendPageWithVideo(req, res, SITE_URL, pathname)
     }
+  }
+
+  // /features is built as features.html next to a features/ folder; the
+  // adapter looks in the folder and answered 404. Serve the page file.
+  if (isPage && pathname !== "/" && hasDirectoryTwin(pathname)) {
+    req.url = `${pathname}.html${url.search}`
   }
 
   astroHandler(req, res)
