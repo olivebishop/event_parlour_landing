@@ -85,7 +85,7 @@
       "questions": [
         {
           "question": "What is Event Parlour?",
-          "answer": "Event Parlour is an event ticketing and event management platform for Kenya and East Africa. Organizers create events, sell tickets with M-PESA checkout, check guests in at the door, and track sales in one workspace. Attendees discover events and buy tickets at https://app.eventparlour.com"
+          "answer": "Event Parlour is an event ticketing and event management platform for Kenya. Organizers create events, sell tickets with M-PESA checkout, check guests in at the door, and track sales in one workspace. Attendees discover events and buy tickets at https://app.eventparlour.com"
         },
         {
           "question": "How do I sell tickets for my event in Kenya?",
@@ -113,7 +113,7 @@
         },
         {
           "question": "Which countries does Event Parlour support?",
-          "answer": "Event Parlour serves organizers in Kenya, including Nairobi, Mombasa, and Kisumu, as well as Uganda, Rwanda, and Tanzania. Organizers in the United States, Europe and elsewhere can run free events and registrations today; paid ticketing is focused on Kenya and East Africa. Follow the roadmap at https://app.eventparlour.com/roadmap for new regions."
+          "answer": "Event Parlour sells tickets in Kenya today, including Nairobi, Mombasa, and Kisumu. Uganda, Rwanda, and Tanzania are coming soon. Organizers anywhere, including the United States and Europe, can already run free events and registrations. Follow the roadmap at https://app.eventparlour.com/roadmap for new regions."
         },
         {
           "question": "How can I contact support?",
@@ -195,8 +195,8 @@
           "statLabel": "Workspace for everything"
         },
         "builtForAfrica": {
-          "title": "Built for Kenya & East Africa",
-          "description": "M-PESA checkout in KES, event pages made for phones, and the same tools for organizers in Nairobi, Mombasa, Kisumu, Kampala, Kigali and Dar es Salaam.",
+          "title": "Built for Kenya",
+          "description": "M-PESA checkout in KES, event pages made for phones, and tools made for organizers in Nairobi, Mombasa and Kisumu. The rest of East Africa is coming soon.",
           "stat": "KE",
           "statLabel": "Made in Nairobi"
         },
@@ -337,7 +337,7 @@
       "title": "Loved by the people who run great events",
       "subtitle": "Events that work.",
       "pageDescription": "Organizers, engineers, and creators share how Event Parlour feels in the wild, from sharp UX to ticketing that stays out of the way. Real posts from people who list shows, buy tickets, and come back for the next one.",
-      "description": "Loved by organizers, vendors, and attendees who want events to just work.",
+      "description": "Loved by organizers and attendees who want events to just work.",
       "cta": {
         "eyebrow": "Next step",
         "kicker": "Start free",
@@ -348,39 +348,7 @@
         "secondaryLabel": "See features",
         "secondaryHref": "/features/organizers",
         "hint": "Same app to list events or buy tickets"
-      },
-      "testimonials": [
-        {
-          "quote": "This ticketing platform has completely transformed how we manage our music festivals. The seamless check-in process and real-time analytics have helped us increase attendance by 30%.",
-          "name": "Sarah Johnson",
-          "designation": "Event Director at SoundWave Festivals"
-        },
-        {
-          "quote": "As an attendee, I love how easy it is to purchase tickets, transfer them to friends, and access event details all in one place. The mobile experience is flawless!",
-          "name": "Michael Chen",
-          "designation": "Tech Conference Regular"
-        },
-        {
-          "quote": "Being a vendor at multiple events, this platform has streamlined our booking process. We can now manage our schedule, payments, and client communications effortlessly.",
-          "name": "Emily Rodriguez",
-          "designation": "Owner at Gourmet Food Trucks"
-        },
-        {
-          "quote": "As a touring musician, this platform has revolutionized how we connect with venues and sell tickets. We've seen a 45% increase in pre-sales since switching to this service.",
-          "name": "David Park",
-          "designation": "Lead Singer at Neon Pulse"
-        },
-        {
-          "quote": "The comprehensive analytics helped us understand our audience better and tailor our corporate events to their preferences. Our attendee satisfaction scores have never been higher.",
-          "name": "Priya Sharma",
-          "designation": "Corporate Events Manager at TechGlobal"
-        },
-        {
-          "quote": "The QR code ticketing system made entry management a breeze for our 5,000-person conference. No more long lines or frustrated attendees!",
-          "name": "James Wilson",
-          "designation": "Operations Director at DevCon"
-        }
-      ]
+      }
     },
     "ContactUsSection": {
       "sectionLabel": "GET IN TOUCH",
@@ -409,10 +377,10 @@
     },
     "HeroSection": {
       "eyebrow": "Built for",
-      "words": ["organizers", "attendees", "speakers", "vendors"],
+      "words": ["organizers", "attendees", "speakers", "hosts"],
       "headline": "Sell out",
       "headlineLine2": "your next event.",
-      "description": "Sell tickets with M-PESA, check guests in at the door and see every sale live, all from one workspace. List once and reach people across Kenya and East Africa already looking for their next event.",
+      "description": "Sell tickets with M-PESA, check guests in at the door and see every sale live, all from one workspace. List once and reach people across Kenya already looking for their next event.",
       "cta": "Create your event free"
     },
     "DistributionMetrics": {
