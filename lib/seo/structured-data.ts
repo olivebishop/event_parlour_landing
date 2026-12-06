@@ -26,16 +26,13 @@ const SERVICE_ID = `${SITE_URL}/#ticketing-service`
  * (https://app.eventparlour.com/.md). Don't add claims it doesn't make.
  */
 const ORG_DESCRIPTION =
-  "Event Parlour is an event ticketing and event management platform for Kenya and East Africa. Organizers sell tickets with M-PESA checkout, check guests in, and track sales; attendees discover events and buy tickets."
+  "Event Parlour is an event ticketing and event management platform for Kenya. Organizers sell tickets with M-PESA checkout, check guests in, and track sales; attendees discover events and buy tickets."
 
 const AREA_SERVED = [
   { "@type": "Country", name: "Kenya" },
-  { "@type": "Country", name: "Uganda" },
-  { "@type": "Country", name: "Rwanda" },
-  { "@type": "Country", name: "Tanzania" },
 ]
 
-const CITIES = ["Nairobi", "Mombasa", "Kisumu", "Kampala", "Kigali", "Dar es Salaam"]
+const CITIES = ["Nairobi", "Mombasa", "Kisumu"]
 
 const FEATURES = [
   "Online ticket sales with M-PESA checkout in KES",
@@ -104,7 +101,7 @@ function ticketingService() {
     name: "Event ticketing and event management",
     serviceType: "Event ticketing",
     description:
-      "Sell event tickets online in Kenya and East Africa with M-PESA checkout, door check-in, and live sales tracking. No platform fee on free registration-only events; 5% platform fee per paid ticket sold.",
+      "Sell event tickets online in Kenya with M-PESA checkout, door check-in, and live sales tracking. No platform fee on free registration-only events; 5% platform fee per paid ticket sold.",
     provider: { "@id": ORG_ID },
     brand: { "@id": ORG_ID },
     areaServed: [...AREA_SERVED, ...CITIES.map((name) => ({ "@type": "City", name }))],
@@ -122,7 +119,7 @@ function website() {
     publisher: { "@id": ORG_ID },
     inLanguage: "en",
     description:
-      "Sell event tickets online in Kenya and East Africa. Event ticketing, M-PESA checkout, check-in and analytics for organizers; event discovery for attendees.",
+      "Sell event tickets online in Kenya. Event ticketing, M-PESA checkout, check-in and analytics for organizers; event discovery for attendees.",
   }
 }
 

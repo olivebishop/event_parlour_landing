@@ -13,8 +13,8 @@ export type WhyUsTestimonial = {
 
 export const WHY_US_REASONS = [
   {
-    title: "Built for Kenya and East Africa",
-    body: "Sell tickets with M-PESA checkout in Kenyan Shillings, run the door with QR check-in, and manage the night from one workspace. Event Parlour is made for organizers in Nairobi, Mombasa, Kisumu, and across East Africa.",
+    title: "Built for Kenya",
+    body: "Sell tickets with M-PESA checkout in Kenyan Shillings, run the door with QR check-in, and manage the night from one workspace. Event Parlour is made for organizers in Nairobi, Mombasa, Kisumu, and across Kenya, with the rest of East Africa coming soon.",
   },
   {
     title: "Distribution before another dashboard",

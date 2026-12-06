@@ -7,7 +7,7 @@ import { normalizePath } from "@/lib/seo/site"
  *
  * Rules: titles ≤ 60 chars (Google truncates around there), descriptions
  * 120–158 chars, primary keyword early, and only claims the product app
- * itself states (https://app.eventparlour.com/.md): Kenya + East Africa,
+ * itself states (https://app.eventparlour.com/.md): Kenya (East Africa coming soon),
  * M-PESA checkout in KES, 5% per paid ticket, no fee on free events.
  */
 export type PageMeta = {
@@ -26,20 +26,20 @@ export const CORE_KEYWORDS = [
   "M-PESA ticketing",
   "event management software Kenya",
   "events in Nairobi",
-  "event ticketing East Africa",
+  "event ticketing Mombasa",
 ]
 
 const PAGES: Record<string, PageMeta> = {
   "": {
     title: "Event Parlour: Sell Event Tickets in Kenya with M-PESA",
     description:
-      "Sell tickets online in Kenya and East Africa. M-PESA checkout, door check-in and live sales in one place. Free events are free; paid tickets are 5% each.",
+      "Sell tickets online in Kenya. M-PESA checkout, door check-in and live sales in one place, from Nairobi to Mombasa. Free events are free; paid tickets are 5%.",
     keywords: [
       "sell event tickets online Kenya",
       "event ticketing platform Kenya",
       "M-PESA event tickets",
       "online ticketing Nairobi",
-      "event management platform East Africa",
+      "event management platform Kenya",
       "Eventbrite alternative Kenya",
     ],
   },
@@ -68,7 +68,7 @@ const PAGES: Record<string, PageMeta> = {
   "/features/attendees": {
     title: "Find Events in Nairobi & Buy Tickets | Event Parlour",
     description:
-      "Discover concerts, festivals, meetups and conferences in Nairobi and across East Africa. Buy tickets with M-PESA, keep them in one place, transfer them.",
+      "Discover concerts, festivals, meetups and conferences in Nairobi and across Kenya. Buy tickets with M-PESA, keep them in one place, transfer them.",
     keywords: [
       "events in Nairobi this week",
       "buy event tickets Kenya",
@@ -82,7 +82,7 @@ const PAGES: Record<string, PageMeta> = {
       "Why organizers choose Event Parlour in Kenya: M-PESA ticketing, marketplace reach, 5% on paid tickets, and real notes from builders who tried it.",
     keywords: [
       "why Event Parlour",
-      "best ticketing platform Kenya",
+      "M-PESA ticketing platform Kenya",
       "Event Parlour reviews",
       "event platform testimonials Kenya",
     ],

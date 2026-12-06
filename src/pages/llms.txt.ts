@@ -22,9 +22,9 @@ export const GET: APIRoute = () => {
   const body = [
     "# Event Parlour",
     "",
-    "> Event Parlour is an event ticketing and event management platform for Kenya and East Africa. Organizers sell tickets online with M-PESA checkout, check guests in at the door, and track sales; attendees discover events and buy tickets.",
+    "> Event Parlour is an event ticketing and event management platform for Kenya. Organizers sell tickets online with M-PESA checkout, check guests in at the door, and track sales; attendees discover events and buy tickets.",
     "",
-    "Key facts: serves Kenya (Nairobi, Mombasa, Kisumu), Uganda, Rwanda and Tanzania. Paid events in KES check out with M-PESA, with card payments where configured. No platform fee on free, registration-only events; 5% platform fee per paid ticket sold (payment-network charges separate). Physical, online and hybrid events.",
+    "Key facts: serves Kenya (Nairobi, Mombasa, Kisumu); Uganda, Rwanda and Tanzania are coming soon. Paid events in KES check out with M-PESA, with card payments where configured. No platform fee on free, registration-only events; 5% platform fee per paid ticket sold (payment-network charges separate). Physical, online and hybrid events.",
     "",
     "## Pages",
     "",

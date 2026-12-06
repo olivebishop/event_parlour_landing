@@ -34,7 +34,7 @@ export function getOgContent(path = ""): OgContent {
         eyebrow: "Event Parlour",
         title: "Sell out your next event.",
         description:
-          "Distribution-first event marketplace for organizers, attendees & vendors. Nairobi and beyond.",
+          "Sell tickets with M-PESA, check guests in and get paid. Built in Nairobi for Kenya.",
       }
     case "/why-us":
       return {
@@ -94,7 +94,7 @@ export function getOgContent(path = ""): OgContent {
         eyebrow: "Event Parlour",
         title: "Sell out your next event.",
         description:
-          "Distribution-first event marketplace for organizers, attendees & vendors.",
+          "Event ticketing and discovery for organizers and attendees in Kenya.",
       }
     }
   }
