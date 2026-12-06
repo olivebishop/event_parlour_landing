@@ -61,7 +61,9 @@ const REDIRECTS = [
   { source: /^\/legal(\/.*)?$/, destination: `${APP_URL}/legal$1` },
   { source: /^\/wrapped$/, destination: `${APP_URL}/wrapped` },
   // App pages that Search Console found as 404s on www.
-  { source: /^\/event-ticketing-kenya$/, destination: `${APP_URL}/event-ticketing-kenya` },
+  // Selling tickets in Kenya is this home page's topic (the app's copy now
+  // redirects here too), so go straight home, not via the app.
+  { source: /^\/event-ticketing-kenya$/, destination: "/" },
   { source: /^\/(brand|pitch-deck|partnership)$/, destination: `${APP_URL}/$1` },
   { source: /^\/docs(\/.*)?$/, destination: `${APP_URL}/docs$1` },
   { source: /^\/sign-?in(\/.*)?$/, destination: `${APP_URL}/auth/sign-in` },
