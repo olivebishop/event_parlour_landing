@@ -82,7 +82,7 @@ const PAGES: Record<string, PageMeta> = {
       "Why organizers choose Event Parlour in Kenya: M-PESA ticketing, marketplace reach, 5% on paid tickets, and real notes from builders who tried it.",
     keywords: [
       "why Event Parlour",
-      "best ticketing platform Kenya",
+      "M-PESA ticketing platform Kenya",
       "Event Parlour reviews",
       "event platform testimonials Kenya",
     ],

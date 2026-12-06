@@ -113,11 +113,11 @@
         },
         {
           "question": "Which countries does Event Parlour support?",
-          "answer": "Event Parlour serves organizers in Kenya, including Nairobi, Mombasa, and Kisumu, as well as Uganda, Rwanda, and Tanzania. Card checkout also supports organizers whose audiences are in the United States and Europe. Follow the roadmap at https://app.eventparlour.com/roadmap for new regions."
+          "answer": "Event Parlour serves organizers in Kenya, including Nairobi, Mombasa, and Kisumu, as well as Uganda, Rwanda, and Tanzania. Organizers in the United States, Europe and elsewhere can run free events and registrations today; paid ticketing is focused on Kenya and East Africa. Follow the roadmap at https://app.eventparlour.com/roadmap for new regions."
         },
         {
           "question": "How can I contact support?",
-          "answer": "You can reach our support team via email at hello@eventparlour.com or on the /contact#faq section."
+          "answer": "You can reach our support team via email at hello@eventparlour.com or through the contact page at https://www.eventparlour.com/contact"
         }
       ]
     },
@@ -184,39 +184,39 @@
     },
     "ExpandingCards": {
       "sectionLabel": "WHY EVENT PARLOUR",
-      "title": "The smarter way to run events",
-      "subtitle": "We built the platform we wished existed. No complexity, no hidden fees, just powerful tools that work.",
+      "title": "Everything you need to sell out, in one place",
+      "subtitle": "Ticketing, check-in, analytics and payouts in one workspace. Nothing to pay on free events, 5% per paid ticket.",
       "mobileTapHint": "Tap a row to expand and read each benefit.",
       "cards": {
         "allInOne": {
           "title": "All-in-One Platform",
-          "description": "Stop juggling multiple tools. Event Parlour unifies ticketing, analytics, speaker management, and payouts in one seamless workspace.",
+          "description": "Stop juggling forms, spreadsheets and payment links. Tickets, check-in, speakers, analytics and payouts live in one workspace.",
           "stat": "1",
-          "statLabel": "Platform for everything"
+          "statLabel": "Workspace for everything"
         },
         "builtForAfrica": {
-          "title": "Built for Africa",
-          "description": "Designed with local payment methods, mobile-first experiences, and infrastructure that works across the continent.",
+          "title": "Built for Kenya & East Africa",
+          "description": "M-PESA checkout in KES, event pages made for phones, and the same tools for organizers in Nairobi, Mombasa, Kisumu, Kampala, Kigali and Dar es Salaam.",
           "stat": "KE",
           "statLabel": "Made in Nairobi"
         },
         "zeroFees": {
-          "title": "Zero Hidden Fees",
-          "description": "Transparent pricing with no surprises. Know exactly what you pay and what you earn from every ticket sold.",
-          "stat": "0%",
-          "statLabel": "Hidden charges"
+          "title": "Simple, Public Pricing",
+          "description": "Free events cost nothing. Paid tickets carry a 5% platform fee, so you keep 95% of every ticket before payment-network charges.",
+          "stat": "5%",
+          "statLabel": "Per paid ticket"
         },
         "realTimeInsights": {
-          "title": "Real-Time Insights",
-          "description": "Make data-driven decisions with live dashboards showing sales, demographics, and attendance patterns as they happen.",
+          "title": "Live Sales & Attendance",
+          "description": "Watch ticket sales, traffic and check-ins as they happen, with location breakdowns that show where your buyers come from.",
           "stat": "Live",
           "statLabel": "Analytics dashboard"
         },
         "instantPayouts": {
-          "title": "Instant Payouts",
-          "description": "Get your money when you need it. Fast, reliable payouts directly to your preferred payment method.",
-          "stat": "24h",
-          "statLabel": "Payout processing"
+          "title": "Money Goes Straight to You",
+          "description": "Ticket money goes to your registered payout destination. With M-PESA in KES, your 95% share is split out at checkout.",
+          "stat": "95%",
+          "statLabel": "Of every paid ticket"
         }
       }
     },
@@ -412,12 +412,12 @@
       "words": ["organizers", "attendees", "speakers", "vendors"],
       "headline": "Sell out",
       "headlineLine2": "your next event.",
-      "description": "Distribution first. Management included. List once and land in front of an audience already looking for their next experience.",
-      "cta": "List your event"
+      "description": "Sell tickets with M-PESA, check guests in at the door and see every sale live, all from one workspace. List once and reach people across Kenya and East Africa already looking for their next event.",
+      "cta": "Create your event free"
     },
     "DistributionMetrics": {
       "title": "The marketplace where events get discovered",
-      "subtitle": "Join our growing community of organizers and event-goers",
+      "subtitle": "List once and reach people who follow Event Parlour for their next night out",
       "whatsappUsers": "860",
       "whatsappUsersLabel": "WhatsApp Channel members",
       "instagramFollowers": "4,321",
@@ -545,13 +545,13 @@
       "cta": {
         "eyebrow": "Ready to start",
         "kicker": "Start free",
-        "title": "Your next event belongs on Event Parlour",
-        "description": "List in the marketplace, sell tickets, and give attendees a smooth path from discovery to check-in, whether you are hosting or heading out.",
+        "title": "Put your next event on sale today",
+        "description": "Create a free workspace, add your tickets and share one link. Buyers pay with M-PESA, and you check them in at the door from your phone.",
         "panelLine": "Turn ideas into sold out nights",
-        "primaryLabel": "Get started free",
+        "primaryLabel": "Create your event free",
         "secondaryLabel": "Explore features",
         "secondaryHref": "/features",
-        "hint": "Same app to list events or buy tickets"
+        "hint": "Free to start. 5% only when you sell a paid ticket."
       }
     }
   }
