@@ -81,7 +81,12 @@ const yandexVerification =
 
 <title>{title}</title>
 <meta name="description" content={description} />
-<link rel="canonical" href={canonical} />
+{/*
+  Noindex pages (the 404) are rendered for every missing URL. A canonical or
+  og:url there told Google each broken link was really /404, so it crawled
+  /404 and reported it as "Excluded by 'noindex' tag". Indexable pages only.
+*/}
+{!noindex && <link rel="canonical" href={canonical} />}
 <meta name="robots" content={robots} />
 <meta name="googlebot" content={robots} />
 <meta name="bingbot" content={robots} />
@@ -98,7 +103,7 @@ const yandexVerification =
 <meta property="og:type" content={ogType} />
 <meta property="og:site_name" content={SITE_NAME} />
 <meta property="og:locale" content={DEFAULT_LOCALE} />
-<meta property="og:url" content={canonical} />
+{!noindex && <meta property="og:url" content={canonical} />}
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:image" content={image} />
@@ -127,4 +132,4 @@ const yandexVerification =
 <link rel="alternate" type="text/plain" href={`${SITE_URL}/llms-full.txt`} title="llms-full.txt" />
 <link rel="sitemap" type="application/xml" href={`${SITE_URL}/sitemap.xml`} />
 
-<script type="application/ld+json" set:html={jsonLd} />
+{!noindex && <script type="application/ld+json" set:html={jsonLd} />}

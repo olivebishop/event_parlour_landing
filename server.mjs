@@ -213,6 +213,16 @@ const server = createServer(async (req, res) => {
     }
   }
 
+  // /404 is the built not-found page (404.html). Requested directly, the
+  // adapter served it as an ordinary file with 200, which Search Console
+  // reports as an indexable URL "Excluded by 'noindex' tag" (a soft 404).
+  // Keep the same page but answer 404, like any other missing URL.
+  if (pathname === "/404") {
+    res.statusCode = 404
+    const writeHead = res.writeHead.bind(res)
+    res.writeHead = (status, ...rest) => writeHead(status === 200 ? 404 : status, ...rest)
+  }
+
   // /features is built as features.html next to a features/ folder; the
   // adapter looks in the folder and answered 404. Serve the page file.
   if (isPage && pathname !== "/" && hasDirectoryTwin(pathname)) {
