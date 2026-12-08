@@ -1,0 +1,193 @@
+---
+/**
+ * Home page social proof in the style of better-auth.com's "Contributors"
+ * section: a heading with a rule, one line of copy, and a tilted wall of
+ * grayscale faces whose columns drift upward at different speeds.
+ *
+ * There are far fewer people than tiles, so faces repeat among empty tiles.
+ * The moving wall is decorative (hidden from screen readers and the Markdown
+ * twin); a visually hidden list names each person once with a link to their
+ * post on X. Plain HTML and CSS; a few lines of script start the drift only
+ * while the wall is on screen.
+ */
+import { COMMUNITY_SHOUTOUTS, WHY_US_TESTIMONIALS } from "@/lib/why-us-content"
+
+const people = [
+  ...WHY_US_TESTIMONIALS.filter((item) => item.avatar).map(({ name, link, avatar }) => ({
+    name,
+    link,
+    avatar: avatar as string,
+  })),
+  ...COMMUNITY_SHOUTOUTS,
+]
+
+// Enough columns to span a wide container; narrow screens clip the outer ones.
+const COLUMNS = 24
+const ROWS = 7
+// Seconds per loop, 52–79s and uneven so the columns drift apart like better-auth's.
+const duration = (c: number) => 52 + ((c * 17) % 28)
+
+let next = 0
+const columns = Array.from({ length: COLUMNS }, (_, c) =>
+  Array.from({ length: ROWS }, (_, r) =>
+    // Deterministic scatter: about two tiles in five are faces.
+    (c * 7 + r * 3) % 5 < 2 ? people[next++ % people.length] : null,
+  ),
+)
+---
+
+<div>
+  <div class="flex items-center gap-4">
+    <h2 class="font-heading text-xl font-semibold tracking-tight text-foreground sm:text-2xl">
+      Loved by builders
+    </h2>
+    <span aria-hidden="true" class="h-px flex-1 bg-border"></span>
+  </div>
+  <p class="mt-2 font-body text-sm text-foreground/60 sm:text-[0.9375rem]">
+    Good words about Event Parlour from{" "}
+    <strong class="font-semibold text-foreground">builders and founders</strong> on X.{" "}
+    <a href="/why-us" class="whitespace-nowrap text-foreground underline decoration-foreground/40 underline-offset-4 hover:decoration-foreground">
+      Read what they say &rarr;
+    </a>
+  </p>
+
+  <ul class="sr-only">
+    {
+      people.map((person) => (
+        <li>
+          <a href={person.link} target="_blank" rel="noopener noreferrer">
+            {person.name} on X
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+
+  <div
+    class="community-wall relative mt-6 h-[220px] overflow-hidden text-foreground sm:mt-8 sm:h-[260px]"
+    aria-hidden="true"
+    data-agent-skip
+  >
+    <div class="community-wall__plane">
+      {
+        columns.map((column, c) => (
+          <div class="overflow-hidden">
+            <div class="community-wall__track" style={`animation-duration: ${duration(c)}s`}>
+              {[0, 1].map(() =>
+                column.map((person) =>
+                  person ? (
+                    <a
+                      href={person.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      tabindex="-1"
+                      title={person.name}
+                      class="community-wall__face"
+                    >
+                      <img src={person.avatar} alt="" width="44" height="44" loading="lazy" decoding="async" />
+                    </a>
+                  ) : (
+                    <span class="community-wall__empty" />
+                  ),
+                ),
+              )}
+            </div>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+  <p class="mt-3 font-body text-xs text-foreground/65">
+    Featured here and want your photo or post removed? Email{" "}
+    <a href="mailto:hello@eventparlour.com?subject=Remove%20me%20from%20the%20testimonials" class="underline underline-offset-4 hover:text-foreground">hello@eventparlour.com</a>{" "}
+    and we'll take it down.
+  </p>
+</div>
+
+<script>
+  // Start the drift only while the wall is visible.
+  const wall = document.querySelector<HTMLElement>(".community-wall")
+  if (wall && "IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      wall.toggleAttribute("data-running", entry.isIntersecting)
+    }).observe(wall)
+  }
+</script>
+
+<style>
+  .community-wall {
+    perspective: 600px;
+    /* Fade in at the top and out at the bottom, and soften the side edges. */
+    mask-image:
+      linear-gradient(to bottom, transparent 0%, #000 20%, #000 80%, transparent 100%),
+      linear-gradient(to right, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    mask-composite: intersect;
+  }
+  .community-wall__plane {
+    display: grid;
+    grid-template-columns: repeat(24, 3rem);
+    justify-content: center; /* narrow screens clip the outer columns evenly */
+    height: 100%;
+    transform: rotateX(18deg);
+  }
+  .community-wall__track {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    animation: community-wall-rise linear infinite;
+    /* Runs only while the wall is on screen (script below), so it costs
+       nothing during page load or after scrolling past. */
+    animation-play-state: paused;
+  }
+  .community-wall[data-running]:not(:hover) .community-wall__track {
+    animation-play-state: running;
+  }
+  @keyframes community-wall-rise {
+    to {
+      transform: translateY(-50%);
+    }
+  }
+  /* Spacing is a margin on every tile, not a gap, so the doubled track loops seamlessly at -50%. */
+  .community-wall__face,
+  .community-wall__empty {
+    display: block;
+    width: 2.75rem;
+    height: 2.75rem;
+    margin-bottom: 0.25rem;
+    border-radius: 0.125rem;
+    flex-shrink: 0;
+  }
+  .community-wall__empty {
+    background: color-mix(in oklab, currentColor 5%, transparent);
+  }
+  .community-wall__face {
+    position: relative;
+    overflow: hidden;
+    background: color-mix(in oklab, currentColor 10%, transparent);
+    filter: grayscale(1);
+    opacity: 0.5;
+    transition: filter 200ms ease, opacity 200ms ease, transform 200ms ease;
+  }
+  .community-wall__face:hover {
+    z-index: 10;
+    filter: none;
+    opacity: 1;
+    transform: scale(1.25);
+  }
+  .community-wall__face img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .community-wall__track {
+      animation: none;
+    }
+    .community-wall__face {
+      transition: none;
+    }
+    .community-wall__face:hover {
+      transform: none;
+    }
+  }
+</style>

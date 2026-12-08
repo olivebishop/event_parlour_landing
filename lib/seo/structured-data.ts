@@ -230,6 +230,9 @@ export function getPageStructuredData({
                 "@type": "Person",
                 name: item.name,
                 jobTitle: item.profession,
+                ...(item.company
+                  ? { worksFor: { "@type": "Organization", name: item.company } }
+                  : {}),
               },
               about: { "@id": ORG_ID },
             },

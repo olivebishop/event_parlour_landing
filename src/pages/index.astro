@@ -9,6 +9,7 @@ import DistributionMetrics from "@/components/shared/DistributionMetrics"
 import { DownloadSection } from "@/components/download/download-section"
 import { MarketingCtaBanner } from "@/components/marketing/marketing-cta-banner"
 import FAQSection from "@/components/shared/FAQSection"
+import TestimonialAvatars from "@/src/components/TestimonialAvatars.astro"
 
 const cta = content.HomePage.cta
 ---
@@ -52,6 +53,9 @@ const cta = content.HomePage.cta
     aria-labelledby="home-cta-heading"
     class="container relative z-20 mx-auto mt-12 px-4 pb-10 xs:mt-14 xs:px-5 sm:mt-16 sm:px-6 sm:pb-12 md:mt-20 md:pb-14 lg:mt-24 lg:pb-16"
   >
+    <div class="mb-8 sm:mb-10">
+      <TestimonialAvatars />
+    </div>
     <MarketingCtaBanner
       id="home-cta-heading"
       eyebrow={cta.eyebrow}

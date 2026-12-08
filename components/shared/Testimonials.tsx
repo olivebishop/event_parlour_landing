@@ -7,7 +7,7 @@ import {
   type WhyUsTestimonial,
 } from "@/lib/why-us-content";
 import { cn } from "@/lib/utils";
-import { HugeiconsNewTwitter } from "./social-icons";
+import { XLogo } from "./social-icons";
 
 type TestimonialProps = WhyUsTestimonial & {
   social: ReactNode;
@@ -15,7 +15,7 @@ type TestimonialProps = WhyUsTestimonial & {
 
 const testimonials: TestimonialProps[] = WHY_US_TESTIMONIALS.map((item) => ({
   ...item,
-  social: <HugeiconsNewTwitter className="w-6 h-6" />,
+  social: <XLogo className="h-5 w-5" />,
 }));
 
 const half = Math.floor(testimonials.length / 2);
@@ -98,11 +98,19 @@ const TestimonialItem = ({
                 <div className="flex w-3/4 items-center gap-3 px-4 py-3">
                   <Avatar name={testimonial.name} src={testimonial.avatar} />
                   <div className="flex flex-1 flex-col items-start justify-start gap-0">
-                    <h5 className="text-base font-medium text-foreground md:text-md">
+                    <p className="text-base font-medium text-foreground md:text-md">
                       {testimonial.name}
-                    </h5>
+                    </p>
                     <p className="mt-[-4px] text-xs text-foreground/70 md:text-sm">
                       {testimonial.profession}
+                      {testimonial.company ? (
+                        <>
+                          {", "}
+                          <strong className="font-semibold text-foreground">
+                            {testimonial.company}
+                          </strong>
+                        </>
+                      ) : null}
                     </p>
                   </div>
                 </div>
@@ -138,7 +146,7 @@ const TestimonialScroller = () => {
   const bottom = ready ? loopRow(rowB) : rowB;
 
   return (
-    <div className="mx-auto max-w-full overflow-hidden py-5" data-agent-skip>
+    <div className="mx-auto max-w-full overflow-hidden py-5">
       <div className="flex flex-col gap-3">
         <div
           style={{

@@ -34,21 +34,29 @@ export function MarketingPageHero({
             </PixelLabel>
             <h1 className="font-heading text-[clamp(1.75rem,4.5vw,3.25rem)] font-bold leading-[1.08] tracking-tight text-foreground">
               <span className="block">{title}</span>
-            {titleAccent ? (
-              <span className="mt-1 block text-foreground/70">
-                {titleAccent}
-              </span>
+              {titleAccent ? (
+                <span className="mt-1 block text-foreground/70">
+                  {titleAccent}
+                </span>
+              ) : null}
+            </h1>
+            {illustration ? (
+              <p className="max-w-md font-body text-[0.9375rem] leading-relaxed text-foreground/75 sm:text-base sm:leading-relaxed">
+                {description}
+              </p>
             ) : null}
-          </h1>
-          <p className="max-w-md font-body text-[0.9375rem] leading-relaxed text-foreground/75 sm:text-base sm:leading-relaxed">
-              {description}
-            </p>
           </div>
           {illustration ? (
             <div className="relative flex min-h-[200px] items-end justify-center lg:min-h-[260px] lg:justify-end">
               {illustration}
             </div>
-          ) : null}
+          ) : (
+            // Split header: on large screens the description sits in the right
+            // column, bottom-aligned with the title and pushed to the end.
+            <p className="-mt-6 max-w-md font-body text-[0.9375rem] leading-relaxed text-foreground/75 sm:-mt-5 sm:text-base sm:leading-relaxed lg:mt-0 lg:justify-self-end">
+              {description}
+            </p>
+          )}
         </div>
       </div>
     </header>

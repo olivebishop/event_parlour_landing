@@ -5,7 +5,9 @@
 
 export type WhyUsTestimonial = {
   name: string
+  /** Role, e.g. "Founder". With `company`, shown as "Founder, **Company**". */
   profession: string
+  company?: string
   link: string
   description: string
   /** Photo in public/people-say/. Leave out to show the person's initials. */
@@ -49,7 +51,8 @@ export const WHY_US_TESTIMONIALS: WhyUsTestimonial[] = [
   },
   {
     name: "Stanley Masinde",
-    profession: "Software Engineer",
+    profession: "Founder",
+    company: "Usesendy",
     link: "https://x.com/StanleyMasinde_/status/2013182135658574117?s=20",
     description:
       "Congratulations on your milestone. Guys, if you're looking for a home for your events, check out Event Parlour.",
@@ -67,10 +70,12 @@ export const WHY_US_TESTIMONIALS: WhyUsTestimonial[] = [
     profession: "Tech creator",
     link: "https://x.com/TechFabrizoo/status/2013315566560260380?s=20",
     description: "Amazing work.",
+    avatar: "/people-say/tech-fabrizoo.jpg",
   },
   {
     name: "Eric Muturi",
-    profession: "Founder at Jepaks",
+    profession: "Founder",
+    company: "Jepaks",
     link: "https://x.com/MuturiEric_W/status/2015088832350151149?s=20",
     description:
       "I do not own it, but I like the project so far. A solid one 💯💯 and more to come. Platform for events, organizers, speakers, and attendees.",
@@ -84,10 +89,31 @@ export const WHY_US_TESTIMONIALS: WhyUsTestimonial[] = [
     avatar: "/people-say/amuga.jpg",
   },
   {
-    name: "Mongare",
-    profession: "Product thinker",
+    name: "Sospeter Mongare",
+    profession: "Founder",
+    company: "Flaresend",
     link: "https://x.com/msnmongare/status/1903542538654646529?s=20",
     description:
       'Clear value proposition: "Event platform for everyone". Nice showcase of events and their details. Clear call-to-action buttons like "Create Your Event".',
+    avatar: "/people-say/mongare.jpg",
   },
+]
+
+/**
+ * More people who posted good words about Event Parlour on X. They appear only
+ * as faces on the home page wall, so /why-us keeps its curated quotes.
+ */
+export const COMMUNITY_SHOUTOUTS: { name: string; link: string; avatar: string }[] = [
+  { name: "Blackie", link: "https://x.com/blackie_360/status/2087631576536592702", avatar: "/people-say/blackie.jpg" },
+  { name: "Mogire Laban", link: "https://x.com/laban_mogire/status/2077379356322628071", avatar: "/people-say/mogire.jpg" },
+  { name: "Njuguna Mureithi", link: "https://x.com/mureithi_me/status/2023859463804121256", avatar: "/people-say/mureithi.jpg" },
+  { name: "Jensen Njwang'a", link: "https://x.com/KROEHSv/status/2128478170504392875", avatar: "/people-say/jensen.jpg" },
+  { name: "Mike", link: "https://x.com/deshumacker/status/2061431813080269190", avatar: "/people-say/mike.jpg" },
+  { name: "Ian Dancan", link: "https://x.com/your_javaguy/status/2128023981957562506", avatar: "/people-say/ian.jpg" },
+  { name: "غوكس", link: "https://x.com/gikunjuu/status/2098259037452144838", avatar: "/people-say/gikunju.jpg" },
+  { name: "Wayne Gakuo", link: "https://x.com/wayne_gakuo/status/2108465631070663127", avatar: "/people-say/wayne.jpg" },
+  { name: "Willy Mwangi", link: "https://x.com/willythedev/status/2108370727128764903", avatar: "/people-say/willy.jpg" },
+  { name: "Dev Enock", link: "https://x.com/dev_enock/status/2108384444037865784", avatar: "/people-say/enock.jpg" },
+  { name: "Tech Group Kenya", link: "https://x.com/TechGroupKenya/status/2111043970499232023", avatar: "/people-say/tech-group-kenya.jpg" },
+  { name: "Gurbinder", link: "https://x.com/legionsdev/status/2085145342690066893", avatar: "/people-say/gurbinder.jpg" },
 ]
