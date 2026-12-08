@@ -6,7 +6,10 @@ export function DesktopWallpaper() {
       {/* Decorative OS chrome — local wallpaper */}
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
-        src="/images/pc_bg.png"
+        src="/images/pc_bg.webp"
+        width={1200}
+        height={673}
+        decoding="async"
         alt=""
         className="h-full w-full object-cover object-center"
       />

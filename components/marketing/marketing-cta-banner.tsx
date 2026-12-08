@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 const DEFAULT_IMAGE = {
-  src: "/images/banner_two.png",
+  src: "/images/banner_two.webp",
   alt: "DJ silhouette against vibrant blue and red lights in an energetic venue",
 }
 
