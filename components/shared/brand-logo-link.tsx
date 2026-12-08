@@ -1,27 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { motion, useReducedMotion } from "motion/react";
+import { m, useReducedMotion } from "motion/react";
 import { cn } from "@/lib/utils";
 import content from "@/lib/content";
-import {
-  BatMark,
-  CatMark,
-  GhostMark,
-  PumpkinMark,
-  SpiderMark,
-} from "@/components/shared/halloween-marks";
-import {
-  GarlandMark,
-  MerrySleighMark,
-  OrnamentMark,
-  PineMark,
-  ReindeerHeartMark,
-  ReindeerMark,
-  SantaMark,
-  TreeMark,
-} from "@/components/shared/christmas-marks";
-
 const outgoingVariants = {
   rest: { y: "0%" },
   active: { y: "100%" },
@@ -46,18 +28,31 @@ type Season = "halloween" | "christmas";
 
 type Costume = () => ReactNode;
 
-const HALLOWEEN: Costume[] = [PumpkinMark, GhostMark, BatMark, SpiderMark, CatMark];
-
-const CHRISTMAS: Costume[] = [
-  MerrySleighMark,
-  ReindeerMark,
-  TreeMark,
-  ReindeerHeartMark,
-  OrnamentMark,
-  PineMark,
-  GarlandMark,
-  SantaMark,
-];
+// The silhouettes are ~240 KB of SVG paths. Load them only in the season
+// that shows them, after hydration, so they never weigh down the navbar.
+async function loadCostumes(season: Season): Promise<Costume[]> {
+  if (season === "christmas") {
+    const marks = await import("@/components/shared/christmas-marks");
+    return [
+      marks.MerrySleighMark,
+      marks.ReindeerMark,
+      marks.TreeMark,
+      marks.ReindeerHeartMark,
+      marks.OrnamentMark,
+      marks.PineMark,
+      marks.GarlandMark,
+      marks.SantaMark,
+    ];
+  }
+  const marks = await import("@/components/shared/halloween-marks");
+  return [
+    marks.PumpkinMark,
+    marks.GhostMark,
+    marks.BatMark,
+    marks.SpiderMark,
+    marks.CatMark,
+  ];
+}
 
 function seasonOn(date: Date): Season | null {
   const month = date.getMonth();
@@ -79,14 +74,14 @@ function CostumeMark({
   const animateIn = spin && !reduce;
   return (
     <span className="flex h-full w-full items-center justify-center">
-      <motion.span
+      <m.span
         className={cn("flex max-w-full items-center justify-center", iconClass)}
         initial={animateIn ? { rotate: -22, scale: 0.9 } : false}
         animate={{ rotate: 0, scale: 1 }}
         transition={animateIn ? gestureTransition : snapTransition}
       >
         {icon}
-      </motion.span>
+      </m.span>
     </span>
   );
 }
@@ -124,7 +119,7 @@ export function BrandLogoLink({ logoClassName, matchBar }: BrandLogoLinkProps) {
   const [incoming, setIncoming] = useState(0);
   const [rolling, setRolling] = useState(false);
   const [rollId, setRollId] = useState(0);
-  const [season, setSeason] = useState<Season | null>(null);
+  const [costumes, setCostumes] = useState<Costume[]>([]);
 
   const displayRef = useRef(0);
   const incomingRef = useRef(0);
@@ -142,7 +137,6 @@ export function BrandLogoLink({ logoClassName, matchBar }: BrandLogoLinkProps) {
   const pointerIsTouch = useRef(false);
   const suppressClick = useRef(false);
 
-  const costumes = season === "christmas" ? CHRISTMAS : season === "halloween" ? HALLOWEEN : [];
   costumeCountRef.current = costumes.length;
 
   const clearHold = () => {
@@ -308,7 +302,19 @@ export function BrandLogoLink({ logoClassName, matchBar }: BrandLogoLinkProps) {
   };
 
   useEffect(() => {
-    setSeason(seasonOn(new Date()));
+    const season = seasonOn(new Date());
+    if (!season) return;
+    let cancelled = false;
+    loadCostumes(season)
+      .then((list) => {
+        if (!cancelled) setCostumes(list);
+      })
+      .catch(() => {
+        // Offline or a stale chunk: keep the plain wordmark.
+      });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   useEffect(
@@ -333,7 +339,7 @@ export function BrandLogoLink({ logoClassName, matchBar }: BrandLogoLinkProps) {
   );
   const iconClass = matchBar ? "h-8" : "h-7 sm:h-8";
 
-  if (!season) {
+  if (costumes.length === 0) {
     return (
       <a href="/" aria-label={wordmark} className={linkClass}>
         <span className={wordmarkClass}>{WORDMARK}</span>
@@ -417,7 +423,7 @@ export function BrandLogoLink({ logoClassName, matchBar }: BrandLogoLinkProps) {
         )}
       >
         <span className="invisible col-start-1 row-start-1 whitespace-nowrap">{WORDMARK}</span>
-        <motion.span
+        <m.span
           key={`out-${rollId}`}
           className="absolute inset-0 flex items-center whitespace-nowrap"
           variants={outgoingVariants}
@@ -426,8 +432,8 @@ export function BrandLogoLink({ logoClassName, matchBar }: BrandLogoLinkProps) {
           transition={rolling ? gestureTransition : snapTransition}
         >
           {renderLine(display, false, costumes, iconClass)}
-        </motion.span>
-        <motion.span
+        </m.span>
+        <m.span
           key={`in-${rollId}`}
           className="absolute inset-0 flex items-center whitespace-nowrap"
           variants={incomingVariants}
@@ -436,7 +442,7 @@ export function BrandLogoLink({ logoClassName, matchBar }: BrandLogoLinkProps) {
           transition={rolling ? gestureTransition : snapTransition}
         >
           {renderLine(incoming, rolling, costumes, iconClass)}
-        </motion.span>
+        </m.span>
       </span>
     </a>
   );

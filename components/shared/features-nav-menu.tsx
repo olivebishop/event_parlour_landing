@@ -2,7 +2,7 @@
 
 import { Image } from "@/components/ui/image"
 import { ChevronDown } from "lucide-react"
-import { AnimatePresence, motion } from "framer-motion"
+import { AnimatePresence, m } from "motion/react"
 import { useCallback, useEffect, useState, type ReactNode } from "react"
 import content from "@/lib/content"
 import {
@@ -92,7 +92,7 @@ export function FeaturesNavPanel({
   return (
     <AnimatePresence>
       {open ? (
-        <motion.div
+        <m.div
           id="features-nav-panel"
           role="region"
           aria-label="Features menu"
@@ -129,7 +129,7 @@ export function FeaturesNavPanel({
               />
             </div>
           </div>
-        </motion.div>
+        </m.div>
       ) : null}
     </AnimatePresence>
   )
@@ -307,7 +307,7 @@ export function MobileFeaturesLinks({ onNavigate }: { onNavigate: () => void }) 
       </button>
       <AnimatePresence>
         {expanded ? (
-          <motion.div
+          <m.div
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
@@ -326,7 +326,7 @@ export function MobileFeaturesLinks({ onNavigate }: { onNavigate: () => void }) 
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </m.div>
         ) : null}
       </AnimatePresence>
     </div>

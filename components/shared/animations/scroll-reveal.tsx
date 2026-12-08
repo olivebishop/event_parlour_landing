@@ -1,7 +1,7 @@
 "use client";
 
 import { type ReactNode, useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { m, useInView } from "motion/react";
 
 interface ScrollRevealProps {
   children: ReactNode;
@@ -46,7 +46,7 @@ export default function ScrollReveal({
   }
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       initial={initialProps}
       animate={isInView ? { opacity: 1, x: 0, y: 0 } : initialProps}
@@ -58,6 +58,6 @@ export default function ScrollReveal({
       className={className}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }

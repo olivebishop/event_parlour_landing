@@ -11,8 +11,10 @@ import {
 import { FeatureBlock } from "@/components/features/feature-block"
 import { FeatureCategoryCtaBanner } from "@/components/marketing/feature-category-cta-banner"
 import { PixelLabel } from "@/components/shared/pixel-label"
+import { MotionProvider } from "@/components/shared/motion-provider"
+import type React from "react"
 
-export function FeatureCategoryView({
+function FeatureCategoryViewContent({
   category,
   showOverviewHeader = true,
 }: {
@@ -79,5 +81,14 @@ export function FeatureCategoryView({
         <FeatureCategoryCtaBanner category={category} />
       </div>
     </section>
+  )
+}
+
+/** Island root: motion features load lazily (see MotionProvider). */
+export function FeatureCategoryView(props: React.ComponentProps<typeof FeatureCategoryViewContent>) {
+  return (
+    <MotionProvider>
+      <FeatureCategoryViewContent {...props} />
+    </MotionProvider>
   )
 }

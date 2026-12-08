@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { motion } from "motion/react"
+import { m } from "motion/react"
 
 import { cn } from "@/lib/utils"
 
@@ -160,7 +160,7 @@ const ScrambleHover: React.FC<ScrambleHoverProps> = ({
   ])
 
   return (
-    <motion.span
+    <m.span
       onHoverStart={() => setIsHovering(true)}
       onHoverEnd={() => setIsHovering(false)}
       className={cn("inline-block whitespace-pre-wrap", className)}
@@ -181,7 +181,7 @@ const ScrambleHover: React.FC<ScrambleHoverProps> = ({
           </span>
         ))}
       </span>
-    </motion.span>
+    </m.span>
   )
 }
 
