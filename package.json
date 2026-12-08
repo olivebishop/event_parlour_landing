@@ -13,6 +13,7 @@
     "check": "astro check",
     "og:generate": "bun scripts/generate-social-cards.ts",
     "indexnow": "bun scripts/indexnow.ts",
+    "cache:setup": "bun scripts/setup-cloudflare-cache-rule.ts",
     "cache:purge": "bun scripts/purge-cloudflare.ts"
   },
   "dependencies": {

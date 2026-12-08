@@ -201,26 +201,29 @@ const server = createServer(async (req, res) => {
   const isPage =
     !/\.[a-z0-9]+$/i.test(pathname) && !pathname.startsWith("/api/") && !pathname.startsWith("/_") && !pathname.startsWith("/social-card/")
   if (isPage) {
-    // Let the browser reuse a page for a minute. The adapter's default
-    // (max-age=0) made every prefetched page go back to the origin on click,
-    // so prefetching saved nothing outside Chrome's speculation rules.
-    // `private`: browsers only, never a shared cache, because pages vary
-    // on Accept (Markdown twin) and on User-Agent (og:video on /).
+    // Browsers reuse a page for a minute (max-age=60). The adapter's default
+    // (max-age=0) made every prefetched page go back to the origin on click.
+    //
+    // The plain HTML of a built page may also sit in the edge cache for five
+    // minutes (s-maxage=300). That only happens with the "HTML pages" Cache
+    // Rule in AGENTS.md, which bypasses the cache for Accept: text/markdown and
+    // the iMessage crawler. Those responses, 404s and the Markdown twin stay
+    // `private`, so a shared cache never stores a variant of the page.
+    // Purge after each deploy: `bun run cache:purge`.
+    // (Not Cloudflare-CDN-Cache-Control: it did not reach or override at the
+    // edge here, so Cloudflare bypassed on `private` and never cached.)
     if (!cacheControl && req.method !== "POST") {
-      res.setHeader("Cache-Control", "private, max-age=60, stale-while-revalidate=600")
-      // Edge cache (Cloudflare only; browsers ignore this header). Only takes
-      // effect with the "HTML pages" Cache Rule in AGENTS.md, which bypasses
-      // the cache for Accept: text/markdown and the iMessage crawler, so the
-      // cached copy is always the plain HTML page. Purge after each deploy:
-      // `bun run cache:purge`.
-      if (
+      const edgeCacheable =
         (req.method === "GET" || req.method === "HEAD") &&
         !prefersMarkdown(req.headers.accept) &&
         !isIMessagePreviewCrawler(req.headers["user-agent"]) &&
         isBuiltPage(pathname)
-      ) {
-        res.setHeader("Cloudflare-CDN-Cache-Control", "public, max-age=300, stale-while-revalidate=3600")
-      }
+      res.setHeader(
+        "Cache-Control",
+        edgeCacheable
+          ? "public, max-age=60, s-maxage=300, stale-while-revalidate=600"
+          : "private, max-age=60, stale-while-revalidate=600",
+      )
     }
     const mdPath = markdownPathFor(pathname)
     if (hasMarkdownTwin(mdPath)) {
