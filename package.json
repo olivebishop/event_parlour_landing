@@ -12,7 +12,8 @@
     "start": "node server.mjs",
     "check": "astro check",
     "og:generate": "bun scripts/generate-social-cards.ts",
-    "indexnow": "bun scripts/indexnow.ts"
+    "indexnow": "bun scripts/indexnow.ts",
+    "cache:purge": "bun scripts/purge-cloudflare.ts"
   },
   "dependencies": {
     "@astrojs/node": "11.1.14",

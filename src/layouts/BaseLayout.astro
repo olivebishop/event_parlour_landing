@@ -35,6 +35,43 @@ const gaId = "G-VSXHC4Y9YQ"
 
     <SeoHead {...seo} />
 
+    <!--
+      Instant page changes in Chromium browsers: prerender a same-site page
+      when the visitor is about to open it (hover on desktop, links in view on
+      mobile), and prefetch it on pointer-down at the latest. Files, the API
+      (download redirects) and agent views are left out. Astro's own prefetch
+      (astro.config.mjs) covers Safari and Firefox.
+    -->
+    <script type="speculationrules" is:inline>
+      {
+        "prerender": [
+          {
+            "where": {
+              "and": [
+                { "href_matches": "/*" },
+                { "not": { "href_matches": ["/*.*", "/api/*", "/social-card/*", "/.md"] } },
+                { "not": { "selector_matches": "[download], [target=_blank], [data-no-prerender]" } }
+              ]
+            },
+            "eagerness": "moderate"
+          }
+        ],
+        "prefetch": [
+          {
+            "where": {
+              "and": [
+                { "href_matches": "/*" },
+                { "not": { "href_matches": ["/*.*", "/api/*", "/social-card/*", "/.md"] } },
+                { "not": { "selector_matches": "[download], [target=_blank], [data-no-prerender]" } }
+              ]
+            },
+            "eagerness": "conservative"
+          }
+        ]
+      }
+    </script>
+
+
     <meta name="theme-color" content="#171717" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
