@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import { Image } from "@/components/ui/image"
 import NumberFlow, { NumberFlowGroup } from "@number-flow/react"
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion"
+import { AnimatePresence, m, useReducedMotion } from "motion/react"
 import {
   BarChart3,
   Bell,
@@ -206,42 +206,42 @@ const DISTRIBUTION_EVENTS = [
     place: "Nairobi",
     when: "Tonight · 8:00 PM",
     status: "840 interested",
-    image: "/images/dummy/one.jpg",
+    image: "/images/dummy/one-thumb.webp",
   },
   {
     title: "Dev Summit",
     place: "Westlands",
     when: "Sat · 9:00 AM",
     status: "Early bird",
-    image: "/images/dummy/three.jpg",
+    image: "/images/dummy/three-thumb.webp",
   },
   {
     title: "Gallery Walk",
     place: "CBD",
     when: "Sun · All day",
     status: "Free RSVP",
-    image: "/images/dummy/five.jpg",
+    image: "/images/dummy/five-thumb.webp",
   },
   {
     title: "Afrobeats Night",
     place: "Nairobi",
     when: "Tonight · 8:00 PM",
     status: "910 interested",
-    image: "/images/dummy/eight.jpg",
+    image: "/images/dummy/eight-thumb.webp",
   },
   {
     title: "Dev Summit",
     place: "Westlands",
     when: "Sat · 9:00 AM",
     status: "Almost gone",
-    image: "/images/dummy/four.jpg",
+    image: "/images/dummy/four-thumb.webp",
   },
   {
     title: "Gallery Walk",
     place: "CBD",
     when: "Sun · All day",
     status: "Free RSVP",
-    image: "/images/dummy/six.jpg",
+    image: "/images/dummy/six-thumb.webp",
   },
 ] as const
 
@@ -297,7 +297,7 @@ function DistributionVisual() {
       <div className="h-full w-full max-w-lg">
         <AppChrome title="Discover events" trailing={<LiveDot label="Feed" />}>
           <div className="flex h-full flex-col">
-            <motion.div
+            <m.div
               initial={reduce ? false : { opacity: 0, y: 6 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
@@ -311,7 +311,7 @@ function DistributionVisual() {
               <p className="mt-0.5 font-body text-[11px] leading-snug text-foreground/75">
                 Lineup drop in 20 minutes. Don&apos;t miss it.
               </p>
-            </motion.div>
+            </m.div>
             <div className="relative min-h-0 flex-1 overflow-hidden">
               {reduce ? (
                 <ul>
@@ -327,7 +327,7 @@ function DistributionVisual() {
                   ))}
                 </ul>
               ) : (
-                <motion.ul
+                <m.ul
                   aria-hidden
                   animate={{ y: ["0%", "-50%"] }}
                   transition={{
@@ -346,7 +346,7 @@ function DistributionVisual() {
                       image={item.image}
                     />
                   ))}
-                </motion.ul>
+                </m.ul>
               )}
               <div
                 aria-hidden
@@ -379,7 +379,7 @@ function CollabCursor({
   const frozen = reduce === true
 
   return (
-    <motion.div
+    <m.div
       className="pointer-events-none absolute z-20"
       initial={{ left: path.left[0], top: path.top[0] }}
       animate={
@@ -426,7 +426,7 @@ function CollabCursor({
         />
         <span className="truncate">{person.name}</span>
       </span>
-    </motion.div>
+    </m.div>
   )
 }
 
@@ -514,18 +514,18 @@ function WorkspaceVisual() {
               className="relative z-10 flex-1 divide-y divide-border overflow-hidden"
               aria-label="Workspace members"
             >
-              {WORKSPACE_MEMBERS.map((m, i) => {
-                const isSelected = m.id === selectedId
+              {WORKSPACE_MEMBERS.map((member, i) => {
+                const isSelected = member.id === selectedId
                 return (
-                  <motion.li
-                    key={m.person.name}
+                  <m.li
+                    key={member.person.name}
                     initial={reduce ? false : { opacity: 0, x: -6 }}
                     animate={{ opacity: 1, x: 0 }}
                     transition={{ delay: 0.08 + i * 0.08, duration: 0.3 }}
                   >
                     <button
                       type="button"
-                      onClick={() => setSelectedId(m.id)}
+                      onClick={() => setSelectedId(member.id)}
                       aria-pressed={isSelected}
                       className={cn(
                         "flex w-full items-center justify-between gap-2 px-2.5 py-2.5 text-left transition-colors sm:px-3",
@@ -535,16 +535,16 @@ function WorkspaceVisual() {
                       )}
                     >
                       <span className="flex min-w-0 items-center gap-2">
-                        <Face src={m.person.src} alt="" size={28} />
+                        <Face src={member.person.src} alt="" size={28} />
                         <span className="min-w-0">
                           <span className="block truncate font-body text-xs font-medium sm:text-sm">
-                            {m.person.name}
-                            {m.you ? (
+                            {member.person.name}
+                            {member.you ? (
                               <span className="text-foreground/45"> · you</span>
                             ) : null}
                           </span>
                           <span className="font-body text-[10px] text-foreground/55">
-                            {isSelected ? m.active : m.idle}
+                            {isSelected ? member.active : member.idle}
                           </span>
                         </span>
                       </span>
@@ -556,16 +556,16 @@ function WorkspaceVisual() {
                             : "border-border text-foreground/70",
                         )}
                       >
-                        {m.role}
+                        {member.role}
                       </span>
                     </button>
-                  </motion.li>
+                  </m.li>
                 )
               })}
 
               <AnimatePresence initial={false}>
                 {invited ? (
-                  <motion.li
+                  <m.li
                     key="pending"
                     initial={reduce ? false : { opacity: 0, height: 0 }}
                     animate={{ opacity: 1, height: "auto" }}
@@ -588,9 +588,9 @@ function WorkspaceVisual() {
                     <span className="shrink-0 border border-border px-1.5 py-0.5 font-body text-[9px] uppercase tracking-wide text-foreground/60">
                       Pending
                     </span>
-                  </motion.li>
+                  </m.li>
                 ) : (
-                  <motion.li
+                  <m.li
                     key="invite-row"
                     initial={false}
                     className="border-t border-dashed border-border"
@@ -605,7 +605,7 @@ function WorkspaceVisual() {
                       </span>
                       <span className="font-body text-xs">Invite teammate…</span>
                     </button>
-                  </motion.li>
+                  </m.li>
                 )}
               </AnimatePresence>
             </ul>
@@ -701,7 +701,7 @@ function PricingVisual() {
               <span className="font-body text-sm">
                 Ticket ·{" "}
                 <AnimatePresence mode="wait" initial={false}>
-                  <motion.span
+                  <m.span
                     key={tier.id}
                     initial={reduce ? false : { opacity: 0, y: 4 }}
                     animate={{ opacity: 1, y: 0 }}
@@ -710,7 +710,7 @@ function PricingVisual() {
                     className="inline-block font-medium"
                   >
                     {tier.label}
-                  </motion.span>
+                  </m.span>
                 </AnimatePresence>
               </span>
               <NumberFlow
@@ -724,7 +724,7 @@ function PricingVisual() {
             </div>
 
             <div className="h-2.5 w-full overflow-hidden border border-border bg-muted">
-              <motion.div
+              <m.div
                 key={tier.id}
                 className="h-full bg-foreground"
                 initial={reduce ? { width: "95%" } : { width: "0%" }}
@@ -846,7 +846,7 @@ function WaVerifiedBadge({ className }: { className?: string }) {
 
 function WaTypingIndicator({ reduce }: { reduce: boolean | null }) {
   return (
-    <motion.div
+    <m.div
       initial={reduce ? false : { opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={reduce ? undefined : { opacity: 0 }}
@@ -871,7 +871,7 @@ function WaTypingIndicator({ reduce }: { reduce: boolean | null }) {
         />
         <div className="relative ml-[6px] flex items-center gap-1 rounded-[8px] rounded-tl-[2px] border border-border bg-background px-3 py-2.5 shadow-[0_1px_0.5px_rgba(11,20,26,0.13)]">
           {[0, 1, 2].map((i) => (
-            <motion.span
+            <m.span
               key={i}
               data-allow-radius
               className="inline-block size-1.5 rounded-full bg-foreground/35"
@@ -890,7 +890,7 @@ function WaTypingIndicator({ reduce }: { reduce: boolean | null }) {
           ))}
         </div>
       </div>
-    </motion.div>
+    </m.div>
   )
 }
 
@@ -942,7 +942,7 @@ function WaChannelBubble({
 
         <AnimatePresence>
           {showReactions && reactions?.length ? (
-            <motion.div
+            <m.div
               key="reactions"
               initial={reduce ? false : { opacity: 0, scale: 0.92 }}
               animate={{ opacity: 1, scale: 1 }}
@@ -955,7 +955,7 @@ function WaChannelBubble({
                 className="inline-flex items-center gap-px rounded-full border border-border bg-background px-1 py-px shadow-[0_1px_2px_rgba(11,20,26,0.12)]"
               >
                 {reactions.map((reaction, i) => (
-                  <motion.span
+                  <m.span
                     key={reaction.emoji}
                     initial={reduce ? false : { opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
@@ -972,10 +972,10 @@ function WaChannelBubble({
                     <span className="font-numbers text-[8px] font-medium tabular-nums text-foreground/55">
                       {reaction.count}
                     </span>
-                  </motion.span>
+                  </m.span>
                 ))}
               </div>
-            </motion.div>
+            </m.div>
           ) : null}
         </AnimatePresence>
       </div>
@@ -1022,7 +1022,7 @@ function TicketsChannelsVisual() {
           trailing={<LiveDot />}
         >
           <div className="grid h-full grid-cols-[0.9fr_1.1fr] gap-0">
-            <motion.div
+            <m.div
               initial={reduce ? false : { opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
@@ -1060,7 +1060,7 @@ function TicketsChannelsVisual() {
                   </p>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
             <div className="flex min-h-0 min-w-0 flex-col bg-[#efeae2] dark:bg-muted/40">
               <div className="flex items-center gap-2 border-b border-border bg-background px-2 py-2 sm:px-2.5">
                 <Face
@@ -1088,7 +1088,7 @@ function TicketsChannelsVisual() {
                   ) : null}
 
                   {showFirst ? (
-                    <motion.div
+                    <m.div
                       key="msg-0"
                       className="flex items-start gap-1.5"
                       initial={reduce ? false : { opacity: 0 }}
@@ -1110,7 +1110,7 @@ function TicketsChannelsVisual() {
                         showReactions={showReactions}
                         reduce={reduce}
                       />
-                    </motion.div>
+                    </m.div>
                   ) : null}
 
                   {showTypingEnd ? (
@@ -1191,7 +1191,7 @@ function CommunityVisual() {
               </p>
             ) : (
               <AnimatePresence mode="wait" initial={false}>
-                <motion.p
+                <m.p
                   key={COMMUNITY_LOOPS[loopIndex]}
                   initial={{ y: 12, opacity: 0 }}
                   animate={{ y: 0, opacity: 1 }}
@@ -1200,7 +1200,7 @@ function CommunityVisual() {
                   className="absolute inset-x-0 font-body text-[11px] text-foreground/65"
                 >
                   {COMMUNITY_LOOPS[loopIndex]}
-                </motion.p>
+                </m.p>
               </AnimatePresence>
             )}
           </div>
@@ -1218,7 +1218,7 @@ function CommunityVisual() {
               ))}
             </ul>
           ) : (
-            <motion.ul
+            <m.ul
               aria-hidden
               animate={{ y: ["0%", "-50%"] }}
               transition={{
@@ -1235,7 +1235,7 @@ function CommunityVisual() {
                   reach={ch.reach}
                 />
               ))}
-            </motion.ul>
+            </m.ul>
           )}
           <div
             aria-hidden
@@ -1246,7 +1246,7 @@ function CommunityVisual() {
             className="pointer-events-none absolute inset-x-0 bottom-0 h-6 bg-gradient-to-t from-background to-transparent"
           />
         </div>
-        <motion.div
+        <m.div
           initial={reduce ? false : { opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
@@ -1254,7 +1254,7 @@ function CommunityVisual() {
           className="border-t border-border px-3 py-2.5 sm:px-4"
         >
           <LiveDot label="Boosting this weekend" />
-        </motion.div>
+        </m.div>
       </Panel>
     </Stage>
   )
@@ -1513,7 +1513,7 @@ function AnalyticsVisual() {
                         <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
                       </linearGradient>
                     </defs>
-                    <motion.path
+                    <m.path
                       key={`fill-${range}`}
                       d={`M0,${40 - data.spark[0]! * 0.35} ${data.spark
                         .map((v, i) => `L${(i / (data.spark.length - 1)) * 120},${40 - v * 0.35}`)
@@ -1524,7 +1524,7 @@ function AnalyticsVisual() {
                       animate={{ opacity: 1 }}
                       transition={{ duration: 0.35 }}
                     />
-                    <motion.path
+                    <m.path
                       key={`line-${range}`}
                       d={`M0,${40 - data.spark[0]! * 0.35} ${data.spark
                         .map((v, i) => `L${(i / (data.spark.length - 1)) * 120},${40 - v * 0.35}`)
@@ -1558,7 +1558,7 @@ function AnalyticsVisual() {
                     }}
                   />
                   {mapDots.map((dot, i) => (
-                    <motion.span
+                    <m.span
                       key={i}
                       className="absolute rounded-full bg-foreground"
                       style={{

@@ -2,7 +2,7 @@
 
 import type React from "react"
 
-import { motion, AnimatePresence } from "framer-motion"
+import { m, AnimatePresence } from "motion/react"
 import { Button } from "@/components/ui/button"
 import { useState } from "react"
 import { FaEnvelope, FaMapMarkerAlt, FaPhone, FaClock, FaWhatsapp, FaInstagram, FaTiktok, FaLinkedin } from "react-icons/fa"
@@ -10,6 +10,7 @@ import { FaXTwitter } from "react-icons/fa6"
 import { toast } from "sonner"
 import { Toaster } from "@/components/ui/sonner"
 import content from "@/lib/content"
+import { MotionProvider } from "@/components/shared/motion-provider"
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -34,7 +35,7 @@ const itemVariants = {
   },
 }
 
-export function ContactUs() {
+function ContactUsContent() {
   const [formState, setFormState] = useState({
     name: "",
     email: "",
@@ -105,7 +106,7 @@ export function ContactUs() {
   return (
     <section className="py-12 xs:py-16 sm:py-20 md:py-28 lg:py-36 bg-background">
       <div className="container mx-auto px-3 xs:px-4 sm:px-6 lg:px-8">
-        <motion.div
+        <m.div
           className="max-w-6xl mx-auto"
           initial="hidden"
           whileInView="visible"
@@ -113,24 +114,24 @@ export function ContactUs() {
           variants={containerVariants}
         >
           {/* Section Header */}
-          <motion.div className="text-center mb-10 xs:mb-12 sm:mb-16 md:mb-20" variants={itemVariants}>
-            <motion.p 
+          <m.div className="text-center mb-10 xs:mb-12 sm:mb-16 md:mb-20" variants={itemVariants}>
+            <m.p 
               className="text-[10px] xs:text-xs font-body font-medium tracking-widest uppercase text-muted-foreground mb-2 xs:mb-3 sm:mb-4"
               variants={itemVariants}
             >
               {copy.sectionLabel}
-            </motion.p>
+            </m.p>
             <h1 className="text-xl xs:text-2xl sm:text-4xl md:text-5xl lg:text-6xl font-bold text-foreground mb-4 xs:mb-5 sm:mb-6 px-1 text-balance">
               {copy.title}
             </h1>
             <p className="text-muted-foreground text-sm xs:text-base sm:text-lg max-w-xs xs:max-w-sm sm:max-w-xl md:max-w-2xl mx-auto px-2">
               {copy.subtitle}
             </p>
-          </motion.div>
+          </m.div>
 
-          <motion.div className="grid grid-cols-1 lg:grid-cols-5 gap-4 xs:gap-6 sm:gap-8 lg:gap-12" variants={containerVariants}>
+          <m.div className="grid grid-cols-1 lg:grid-cols-5 gap-4 xs:gap-6 sm:gap-8 lg:gap-12" variants={containerVariants}>
             {/* Contact info section */}
-            <motion.div className="lg:col-span-2 space-y-4 xs:space-y-6" variants={itemVariants}>
+            <m.div className="lg:col-span-2 space-y-4 xs:space-y-6" variants={itemVariants}>
               <div className="bg-muted border border-border p-4 xs:p-5 sm:p-6 md:p-8">
                 <h3 className="text-lg xs:text-xl font-semibold text-foreground mb-4 xs:mb-5 sm:mb-6">{copy.contactInfo}</h3>
                 <p className="text-muted-foreground leading-relaxed mb-6 xs:mb-8 text-sm xs:text-base">
@@ -144,7 +145,7 @@ export function ContactUs() {
                     { icon: FaPhone, text: copy.phone, link: `tel:${copy.phone.replace(/\s/g, '')}` },
                     { icon: FaClock, text: copy.hours, link: null },
                   ].map((item, index) => (
-                    <motion.a
+                    <m.a
                       key={index}
                       href={item.link || undefined}
                       className={`group flex items-center space-x-3 xs:space-x-4 p-3 xs:p-4 bg-background border border-border ${item.link ? "cursor-pointer" : ""}`}
@@ -161,7 +162,7 @@ export function ContactUs() {
                       <span className="text-xs xs:text-sm text-muted-foreground group-hover:text-foreground transition-colors break-all">
                         {item.text}
                       </span>
-                    </motion.a>
+                    </m.a>
                   ))}
                 </div>
 
@@ -176,7 +177,7 @@ export function ContactUs() {
                       { icon: FaTiktok, url: "https://www.tiktok.com/@eventparlour", label: "TikTok" },
                       { icon: FaLinkedin, url: "https://www.linkedin.com/company/eventparlour", label: "LinkedIn" },
                     ].map((social, index) => (
-                      <motion.a
+                      <m.a
                         key={index}
                         href={social.url}
                         title={social.label}
@@ -190,26 +191,26 @@ export function ContactUs() {
                         aria-label={`Follow us on ${social.label}`}
                       >
                         <social.icon size={14} />
-                      </motion.a>
+                      </m.a>
                     ))}
                   </div>
                 </div>
               </div>
-            </motion.div>
+            </m.div>
 
             {/* Form section */}
-            <motion.div className="lg:col-span-3" variants={itemVariants}>
+            <m.div className="lg:col-span-3" variants={itemVariants}>
               <div className="bg-muted border border-border p-4 xs:p-5 sm:p-6 md:p-8 h-full">
                 <AnimatePresence mode="wait">
                   {isSubmitted ? (
-                    <motion.div
+                    <m.div
                       className="flex flex-col items-center justify-center h-full text-center py-10 xs:py-12 sm:py-16"
                       initial={{ opacity: 0, scale: 0.9 }}
                       animate={{ opacity: 1, scale: 1 }}
                       exit={{ opacity: 0, scale: 0.9 }}
                       transition={{ duration: 0.3 }}
                     >
-                      <motion.div
+                      <m.div
                         className="w-12 h-12 xs:w-14 xs:h-14 sm:w-16 sm:h-16 bg-primary flex items-center justify-center mb-4 xs:mb-5 sm:mb-6"
                         initial={{ scale: 0 }}
                         animate={{ scale: 1 }}
@@ -224,12 +225,12 @@ export function ContactUs() {
                         >
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                         </svg>
-                      </motion.div>
+                      </m.div>
                       <h3 className="text-xl xs:text-2xl font-bold text-foreground mb-2">{copy.messageSent}</h3>
                       <p className="text-muted-foreground text-sm xs:text-base">{copy.successMessage}</p>
-                    </motion.div>
+                    </m.div>
                   ) : (
-                    <motion.form
+                    <m.form
                       onSubmit={handleSubmit}
                       initial={{ opacity: 1 }}
                       animate={{ opacity: 1 }}
@@ -289,7 +290,7 @@ export function ContactUs() {
                           />
                         </div>
 
-                        <motion.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
+                        <m.div whileHover={{ scale: 1.01 }} whileTap={{ scale: 0.99 }}>
                           <Button
                             type="submit"
                             size="cta"
@@ -324,17 +325,26 @@ export function ContactUs() {
                               copy.sendMessage
                             )}
                           </Button>
-                        </motion.div>
+                        </m.div>
                       </div>
-                    </motion.form>
+                    </m.form>
                   )}
                 </AnimatePresence>
               </div>
-            </motion.div>
-          </motion.div>
-        </motion.div>
+            </m.div>
+          </m.div>
+        </m.div>
       </div>
       <Toaster />
     </section>
+  )
+}
+
+/** Island root: motion features load lazily (see MotionProvider). */
+export function ContactUs() {
+  return (
+    <MotionProvider>
+      <ContactUsContent />
+    </MotionProvider>
   )
 }

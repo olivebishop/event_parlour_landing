@@ -8,7 +8,8 @@ export type WhyUsTestimonial = {
   profession: string
   link: string
   description: string
-  avatar: string
+  /** Photo in public/people-say/. Leave out to show the person's initials. */
+  avatar?: string
 }
 
 export const WHY_US_REASONS = [
@@ -66,7 +67,6 @@ export const WHY_US_TESTIMONIALS: WhyUsTestimonial[] = [
     profession: "Tech creator",
     link: "https://x.com/TechFabrizoo/status/2013315566560260380?s=20",
     description: "Amazing work.",
-    avatar: "/people-say/kitze.jpg",
   },
   {
     name: "Eric Muturi",
@@ -89,6 +89,5 @@ export const WHY_US_TESTIMONIALS: WhyUsTestimonial[] = [
     link: "https://x.com/msnmongare/status/1903542538654646529?s=20",
     description:
       'Clear value proposition: "Event platform for everyone". Nice showcase of events and their details. Clear call-to-action buttons like "Create Your Event".',
-    avatar: "/people-say/xavier-pladevall.jpg",
   },
 ]

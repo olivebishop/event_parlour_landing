@@ -15,7 +15,7 @@ const baseBySlug: Record<
 > = {
   distribution: {
     icon: <TrendingUp className="h-5 w-5" />,
-    image: "/images/workspace.png",
+    image: "/images/workspace.webp",
   },
   workspace: {
     icon: <LayoutGrid className="h-5 w-5" />,

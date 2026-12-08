@@ -12,8 +12,10 @@ import {
   platformFeatureHref,
 } from "@/lib/platform-feature-catalog"
 import { appHref } from "@/lib/app-url"
+import { MotionProvider } from "@/components/shared/motion-provider"
+import type React from "react"
 
-export function PlatformFeatureDetail({
+function PlatformFeatureDetailContent({
   slug,
 }: {
   slug: string
@@ -61,7 +63,7 @@ export function PlatformFeatureDetail({
   )
 }
 
-export function PlatformFeaturesIndex() {
+function PlatformFeaturesIndexContent() {
   const copy = getPlatformFeaturesCopy()
   const features = getAllPlatformFeatures()
 
@@ -109,5 +111,23 @@ export function PlatformFeaturesIndex() {
         </div>
       </div>
     </section>
+  )
+}
+
+/** Island root: motion features load lazily (see MotionProvider). */
+export function PlatformFeatureDetail(props: React.ComponentProps<typeof PlatformFeatureDetailContent>) {
+  return (
+    <MotionProvider>
+      <PlatformFeatureDetailContent {...props} />
+    </MotionProvider>
+  )
+}
+
+/** Island root: motion features load lazily (see MotionProvider). */
+export function PlatformFeaturesIndex() {
+  return (
+    <MotionProvider>
+      <PlatformFeaturesIndexContent />
+    </MotionProvider>
   )
 }

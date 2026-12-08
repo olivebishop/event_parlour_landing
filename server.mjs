@@ -123,6 +123,17 @@ function hasDirectoryTwin(pathname) {
   return result
 }
 
+const builtPageCache = new Map()
+/** True when the path is a prerendered page (so 404s never reach the edge cache). */
+function isBuiltPage(pathname) {
+  if (builtPageCache.has(pathname)) return builtPageCache.get(pathname)
+  const rel = pathname === "/" ? "index" : pathname.replace(/^\/+/, "")
+  const result =
+    pathname !== "/404" && !rel.includes("..") && existsSync(new URL(`${rel}.html`, CLIENT_DIR))
+  builtPageCache.set(pathname, result)
+  return result
+}
+
 function redirect(res, location) {
   res.writeHead(308, { Location: location, ...SECURITY_HEADERS })
   res.end()
@@ -190,6 +201,27 @@ const server = createServer(async (req, res) => {
   const isPage =
     !/\.[a-z0-9]+$/i.test(pathname) && !pathname.startsWith("/api/") && !pathname.startsWith("/_") && !pathname.startsWith("/social-card/")
   if (isPage) {
+    // Let the browser reuse a page for a minute. The adapter's default
+    // (max-age=0) made every prefetched page go back to the origin on click,
+    // so prefetching saved nothing outside Chrome's speculation rules.
+    // `private`: browsers only, never a shared cache, because pages vary
+    // on Accept (Markdown twin) and on User-Agent (og:video on /).
+    if (!cacheControl && req.method !== "POST") {
+      res.setHeader("Cache-Control", "private, max-age=60, stale-while-revalidate=600")
+      // Edge cache (Cloudflare only; browsers ignore this header). Only takes
+      // effect with the "HTML pages" Cache Rule in AGENTS.md, which bypasses
+      // the cache for Accept: text/markdown and the iMessage crawler, so the
+      // cached copy is always the plain HTML page. Purge after each deploy:
+      // `bun run cache:purge`.
+      if (
+        (req.method === "GET" || req.method === "HEAD") &&
+        !prefersMarkdown(req.headers.accept) &&
+        !isIMessagePreviewCrawler(req.headers["user-agent"]) &&
+        isBuiltPage(pathname)
+      ) {
+        res.setHeader("Cloudflare-CDN-Cache-Control", "public, max-age=300, stale-while-revalidate=3600")
+      }
+    }
     const mdPath = markdownPathFor(pathname)
     if (hasMarkdownTwin(mdPath)) {
       // Advertise the Markdown twin, and serve it to agents that ask for it.

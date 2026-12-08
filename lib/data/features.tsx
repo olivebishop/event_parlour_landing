@@ -52,7 +52,7 @@ export const categories: Category[] = [
           "Location targeting",
           "Active attendee base"
         ],
-        image: "/images/workspace.png"
+        image: "/images/workspace.webp"
       },
       {
         icon: <Search className="w-5 h-5" />,
@@ -91,7 +91,7 @@ export const categories: Category[] = [
           "Custom branding",
           "Activity logs"
         ],
-        image: "/images/workspace.png"
+        image: "/images/workspace.webp"
       },
       {
         icon: <Mic2 className="w-5 h-5" />,

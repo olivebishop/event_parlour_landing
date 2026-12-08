@@ -10,7 +10,7 @@ import { type ChartConfig, ChartContainer } from "@/components/ui/chart"
 import { Badge } from "@/components/ui/badge"
 import { cn } from "@/lib/utils"
 import { useRef, useState } from "react"
-import { useSpring, useMotionValueEvent } from "framer-motion"
+import { useSpring, useMotionValueEvent } from "motion/react"
 
 const chartData = [
   { month: "Jan", revenue: 2.1 },

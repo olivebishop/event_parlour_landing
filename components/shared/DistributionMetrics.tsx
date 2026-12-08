@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useEffect, useRef, useState } from "react"
-import { motion, useInView } from "framer-motion"
+import { m, useInView } from "motion/react"
 import NumberFlow from "@number-flow/react"
 import content from "@/lib/content"
 import {
@@ -11,10 +11,11 @@ import {
   HugeiconsTicket02,
 } from "./social-icons"
 import { cn } from "@/lib/utils"
+import { MotionProvider } from "@/components/shared/motion-provider"
 
 const copy = content.DistributionMetrics
 
-export default function DistributionMetrics() {
+function DistributionMetricsContent() {
   const [hasAnimated, setHasAnimated] = useState(false)
   const sectionRef = useRef<HTMLElement | null>(null)
   const isInView = useInView(sectionRef, { once: true, margin: "-100px" })
@@ -54,7 +55,7 @@ export default function DistributionMetrics() {
       className="py-8 xs:py-10 sm:py-12 md:py-16 bg-gradient-to-b from-background via-muted/30 to-background"
     >
       <div className="max-w-7xl mx-auto px-3 xs:px-4 sm:px-6 lg:px-8">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -67,7 +68,7 @@ export default function DistributionMetrics() {
           <h2 className="text-lg xs:text-xl sm:text-3xl md:text-4xl font-bold text-foreground px-1 text-balance">
             {copy.title}
           </h2>
-        </motion.div>
+        </m.div>
 
         <div className="grid grid-cols-1 gap-4 xs:grid-cols-2 xs:gap-6 sm:gap-8 lg:grid-cols-4">
           {metrics.map((metric, index) => {
@@ -79,7 +80,7 @@ export default function DistributionMetrics() {
               : Number.NaN
             
             return (
-              <motion.div
+              <m.div
                 key={index}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
@@ -158,11 +159,20 @@ export default function DistributionMetrics() {
                   {metric.label}
                 </div>
                 </div>
-              </motion.div>
+              </m.div>
             )
           })}
         </div>
       </div>
     </section>
+  )
+}
+
+/** Island root: motion features load lazily (see MotionProvider). */
+export default function DistributionMetrics() {
+  return (
+    <MotionProvider>
+      <DistributionMetricsContent />
+    </MotionProvider>
   )
 }

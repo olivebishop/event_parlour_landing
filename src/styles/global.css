@@ -949,3 +949,18 @@ html {
 }
 
 
+
+/*
+ * Native cross-document view transitions (no JavaScript): a short crossfade
+ * between pages in browsers that support it, instead of a white flash.
+ * Astro's docs recommend this over <ClientRouter /> for multi-page sites.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 150ms;
+  }
+}

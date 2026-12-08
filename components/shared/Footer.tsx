@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "motion/react";
 import {
   HugeiconsWhatsapp,
   HugeiconsTiktok,
@@ -22,6 +22,7 @@ import { Button } from "@/components/ui/button";
 import { FooterAgentViewLink } from "@/components/shared/footer-agent-view";
 import { FooterSystemStatus } from "@/components/shared/footer-system-status";
 import { appHref } from "@/lib/app-url";
+import { MotionProvider } from "@/components/shared/motion-provider"
 
 function resolveFooterHref(href: string): string {
   if (
@@ -156,7 +157,7 @@ function FooterNavColumn({
   );
 }
 
-const Footer = () => {
+const FooterContent = () => {
   const prefersReducedMotion = useReducedMotion();
 
   const handleNavClick = (
@@ -354,7 +355,7 @@ const Footer = () => {
               <PixelLabel variant="plain" tone="soft" as="p" className="mb-0">
                 Supported by
               </PixelLabel>
-              <motion.ul
+              <m.ul
                 className="flex flex-wrap items-center gap-2"
                 aria-label="Startup programs supporting Event Parlour"
                 variants={supportedByContainerVariants}
@@ -364,7 +365,7 @@ const Footer = () => {
                 {supportedByLinks.map((link) => {
                   const Icon = link.icon;
                   return (
-                    <motion.li
+                    <m.li
                       key={link.href}
                       className="shrink-0"
                       variants={supportedByItemVariants}
@@ -379,10 +380,10 @@ const Footer = () => {
                         <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden />
                         {link.name}
                       </a>
-                    </motion.li>
+                    </m.li>
                   );
                 })}
-              </motion.ul>
+              </m.ul>
             </div>
           </div>
         </section>
@@ -391,29 +392,29 @@ const Footer = () => {
           aria-label={`${FOOTER_CLOSING_LINES[0]} ${FOOTER_CLOSING_LINES[1]}`}
           className="border-t border-border pb-12 pt-10 sm:pb-14 sm:pt-12 lg:pb-16 lg:pt-14"
         >
-          <motion.div
+          <m.div
             variants={closingContainerVariants}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.3 }}
           >
             <div className="overflow-hidden">
-              <motion.p
+              <m.p
                 variants={closingLineVariants}
                 className="whitespace-normal font-heading text-[clamp(1.35rem,7.2vw,5rem)] font-bold leading-[1.08] tracking-tight text-foreground xs:whitespace-nowrap sm:leading-[1.05]"
               >
                 {FOOTER_CLOSING_LINES[0]}
-              </motion.p>
+              </m.p>
             </div>
             <div className="mt-3 overflow-hidden sm:mt-0">
-              <motion.p
+              <m.p
                 variants={closingLineVariants}
                 className="whitespace-normal text-right font-heading text-[clamp(1.35rem,7.2vw,5rem)] font-bold leading-[1.08] tracking-tight text-foreground xs:whitespace-nowrap sm:leading-[1.05]"
               >
                 {FOOTER_CLOSING_LINES[1]}
-              </motion.p>
+              </m.p>
             </div>
-          </motion.div>
+          </m.div>
         </section>
 
         <div className="flex flex-col items-center gap-4 border-t border-border py-8 text-center font-body text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between sm:py-9 sm:text-left">
@@ -439,5 +440,12 @@ const Footer = () => {
     </footer>
   );
 };
+
+/** Island root: motion features load lazily (see MotionProvider). */
+const Footer = () => (
+  <MotionProvider>
+    <FooterContent />
+  </MotionProvider>
+);
 
 export default Footer;

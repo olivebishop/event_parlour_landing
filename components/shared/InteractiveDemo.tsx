@@ -9,7 +9,7 @@ import React, {
   useRef,
   type ComponentType,
 } from "react"
-import { motion, AnimatePresence } from "framer-motion"
+import { m, AnimatePresence } from "motion/react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
@@ -190,6 +190,7 @@ import {
   mockUpcomingEvents,
 } from "@/components/demo/mockData"
 import { format } from "date-fns"
+import { MotionProvider } from "@/components/shared/motion-provider"
 
 type DemoMode = "organizer" | "attendee"
 
@@ -1208,7 +1209,7 @@ function AttendeeDashboardContent({ activeView }: { activeView: string }) {
   return renderContent()
 }
 
-export default function InteractiveDemo() {
+function InteractiveDemoContent() {
   const [demoMode, setDemoMode] = useState<DemoMode>("organizer")
   const [activeView, setActiveView] = useState<string>("dashboard")
 
@@ -1264,7 +1265,7 @@ export default function InteractiveDemo() {
       <div className="container relative z-10 mx-auto px-3 xs:px-4 sm:px-6">
         <ScrollReveal direction="up" duration={0.7} threshold={0.2}>
           <div className="mb-8 text-center xs:mb-10 sm:mb-12 md:mb-14">
-            <motion.p
+            <m.p
               className="mb-3 font-body text-[10px] font-medium uppercase tracking-widest text-foreground/55 xs:mb-4 xs:text-xs dark:text-white/55"
               initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -1272,7 +1273,7 @@ export default function InteractiveDemo() {
               transition={{ duration: 0.5 }}
             >
               TRY IT YOURSELF
-            </motion.p>
+            </m.p>
             <h2
               id="demo-heading"
               className="mb-4 px-1 font-heading text-balance text-xl font-bold text-foreground xs:mb-5 xs:text-2xl sm:mb-6 sm:text-4xl md:text-5xl dark:text-white"
@@ -1299,7 +1300,7 @@ export default function InteractiveDemo() {
           >
             <DemoScaleFrame>
               <AnimatePresence mode="wait">
-                <motion.div
+                <m.div
                   key={demoMode}
                   className="h-full"
                   initial={{ opacity: 0 }}
@@ -1320,14 +1321,14 @@ export default function InteractiveDemo() {
                       setActiveView={setActiveView}
                     />
                   )}
-                </motion.div>
+                </m.div>
               </AnimatePresence>
             </DemoScaleFrame>
           </div>
         </ScrollReveal>
 
         <ScrollReveal direction="up" delay={0.4} duration={0.7} threshold={0.2}>
-          <motion.div
+          <m.div
             className="mt-8 text-center xs:mt-10 sm:mt-12"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -1348,9 +1349,18 @@ export default function InteractiveDemo() {
             <p className="mt-4 font-body text-sm text-foreground/55 dark:text-white/55">
               Start creating events or discovering experiences in seconds
             </p>
-          </motion.div>
+          </m.div>
         </ScrollReveal>
       </div>
     </div>
+  )
+}
+
+/** Island root: motion features load lazily (see MotionProvider). */
+export default function InteractiveDemo() {
+  return (
+    <MotionProvider>
+      <InteractiveDemoContent />
+    </MotionProvider>
   )
 }

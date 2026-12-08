@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { m, AnimatePresence } from "motion/react";
 import content from "@/lib/content";
 import { cn } from "@/lib/utils";
 import { BrandLogoLink } from "@/components/shared/brand-logo-link";
@@ -17,6 +17,8 @@ import {
   HugeiconsInstagram,
   HugeiconsLinkedin01,
 } from "./social-icons";
+import { MotionProvider } from "@/components/shared/motion-provider"
+import type React from "react"
 
 const copy = content.Navbar;
 
@@ -55,7 +57,7 @@ const secondaryNavLinkClass =
   "shrink-0 whitespace-nowrap font-body text-[0.875rem] text-foreground/75 transition-colors duration-200 hover:text-foreground";
 
 /** `pathname` comes from the Astro page (`Astro.url.pathname`) so SSR and hydration agree. */
-export function Navbar({ pathname }: { pathname: string }) {
+function NavbarContent({ pathname }: { pathname: string }) {
   const [isOpen, setIsOpen] = useState(false);
   const [featuresOpen, setFeaturesOpen] = useState(false);
   const [hasScrolled, setHasScrolled] = useState(false);
@@ -203,15 +205,15 @@ export function Navbar({ pathname }: { pathname: string }) {
               aria-expanded={isOpen}
             >
               <div className="relative flex h-5 w-6 flex-col items-center justify-center">
-                <motion.span
+                <m.span
                   animate={{ rotate: isOpen ? 45 : 0, y: isOpen ? 0 : -7 }}
                   className="absolute block h-0.5 w-6 bg-foreground"
                 />
-                <motion.span
+                <m.span
                   animate={{ opacity: isOpen ? 0 : 1 }}
                   className="absolute block h-0.5 w-6 bg-foreground"
                 />
-                <motion.span
+                <m.span
                   animate={{ rotate: isOpen ? -45 : 0, y: isOpen ? 0 : 7 }}
                   className="absolute block h-0.5 w-6 bg-foreground"
                 />
@@ -231,7 +233,7 @@ export function Navbar({ pathname }: { pathname: string }) {
       <AnimatePresence>
         {isOpen ? (
           <>
-            <motion.button
+            <m.button
               type="button"
               aria-label="Close menu"
               className="fixed inset-0 z-[55] bg-background/50 backdrop-blur-[2px] lg:hidden"
@@ -240,7 +242,7 @@ export function Navbar({ pathname }: { pathname: string }) {
               exit={{ opacity: 0 }}
               onClick={closeMobile}
             />
-            <motion.nav
+            <m.nav
               initial={{ opacity: 0, y: -6 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -6 }}
@@ -325,7 +327,7 @@ export function Navbar({ pathname }: { pathname: string }) {
                   <HugeiconsLinkedin01 className="h-4 w-4" />
                 </a>
               </div>
-            </motion.nav>
+            </m.nav>
           </>
         ) : null}
       </AnimatePresence>
@@ -334,3 +336,12 @@ export function Navbar({ pathname }: { pathname: string }) {
 }
 
 export default Navbar;
+
+/** Island root: motion features load lazily (see MotionProvider). */
+export function Navbar(props: React.ComponentProps<typeof NavbarContent>) {
+  return (
+    <MotionProvider>
+      <NavbarContent {...props} />
+    </MotionProvider>
+  )
+}

@@ -27,10 +27,14 @@ export default defineConfig({
   // agentMarkdown: Markdown twin of every page + /llms-full.txt for AI agents.
   integrations: [react(), agentMarkdown()],
 
-  // Hover-prefetch internal links (Next's <Link> prefetched too).
+  // Prefetch every internal link once it scrolls into view, so the next page
+  // is already in the browser cache on click — on phones too, where "hover"
+  // never fires. Pages are small (~20–30 KB compressed) and server.mjs lets
+  // the browser reuse them for a minute. Skipped on Save-Data / 2G.
+  // Chromium also prerenders via the speculation rules in BaseLayout.astro.
   prefetch: {
     prefetchAll: true,
-    defaultStrategy: "hover",
+    defaultStrategy: "viewport",
   },
 
   vite: {

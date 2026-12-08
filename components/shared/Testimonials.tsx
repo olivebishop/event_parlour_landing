@@ -27,6 +27,44 @@ function loopRow(items: TestimonialProps[], times = 8) {
   return Array.from({ length: times }, () => items).flat();
 }
 
+function initials(name: string) {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((word) => word[0]!.toUpperCase())
+    .join("");
+}
+
+/** The person's photo, or their initials when there is none or it fails to load. */
+function Avatar({ name, src }: { name: string; src?: string }) {
+  const [failed, setFailed] = useState(false);
+  if (!src || failed) {
+    return (
+      <span
+        data-allow-radius
+        aria-hidden
+        className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-foreground/10 text-sm font-medium text-foreground/80"
+      >
+        {initials(name)}
+      </span>
+    );
+  }
+  return (
+    <img
+      src={src}
+      data-allow-radius
+      loading="lazy"
+      decoding="async"
+      width={40}
+      height={40}
+      onError={() => setFailed(true)}
+      className="h-10 w-10 shrink-0 rounded-full object-cover"
+      alt={`${name} avatar`}
+    />
+  );
+}
+
 const TestimonialItem = ({
   reverse = false,
   items,
@@ -58,12 +96,7 @@ const TestimonialItem = ({
               </p>
               <div className="flex h-[28%] w-full gap-1 overflow-hidden border-t-[1.2px] border-border">
                 <div className="flex w-3/4 items-center gap-3 px-4 py-3">
-                  <img
-                    src={testimonial.avatar}
-                    data-allow-radius
-                    className="h-10 w-10 rounded-full object-cover"
-                    alt={`${testimonial.name} avatar`}
-                  />
+                  <Avatar name={testimonial.name} src={testimonial.avatar} />
                   <div className="flex flex-1 flex-col items-start justify-start gap-0">
                     <h5 className="text-base font-medium text-foreground md:text-md">
                       {testimonial.name}
