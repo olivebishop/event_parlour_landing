@@ -23,6 +23,7 @@ import type React from "react"
 const copy = content.Navbar;
 
 const secondaryLinks = [
+  { href: "/spots", label: "Spots" },
   { href: "/download", label: copy.download },
   { href: "/why-us", label: copy["why us"] },
   { href: "/contact", label: copy.contact },

@@ -22,7 +22,7 @@ export function MarketingPageHero({
   return (
     <header
       className={cn(
-        "relative border-b border-border pt-24 sm:pt-28 md:pt-32",
+        "relative pt-24 sm:pt-28 md:pt-32",
         className,
       )}
     >

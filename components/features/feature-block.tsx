@@ -39,8 +39,8 @@ export function FeatureBlock({
     <article
       id={sectionId}
       className={cn(
-        "group/block scroll-mt-28 border-t border-border/70 py-10 first:border-t-0 first:pt-0 xs:py-14 sm:py-16 md:py-20 lg:py-28",
-        asPageHeading && "border-t-0 py-0 xs:py-0 sm:py-0 md:py-0 lg:py-0",
+        "group/block scroll-mt-28 py-10 first:pt-0 xs:py-14 sm:py-16 md:py-20 lg:py-28",
+        asPageHeading && "py-0 xs:py-0 sm:py-0 md:py-0 lg:py-0",
       )}
     >
       <div

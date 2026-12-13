@@ -28,7 +28,8 @@ function resolveFooterHref(href: string): string {
   if (
     href.startsWith("http") ||
     href.startsWith("#") ||
-    href === "/download"
+    href === "/download" ||
+    href === "/spots"
   ) {
     return href;
   }
@@ -182,6 +183,7 @@ const FooterContent = () => {
     product: [
       { href: "/auth/sign-up", label: "List your event" },
       { href: "https://app.eventparlour.com", label: "Explore events" },
+      { href: "/spots", label: "Spots" },
       { href: "/pricing", label: "Pricing" },
       { href: "/changelog", label: "Changelog" },
       { href: "/download", label: "Download" },

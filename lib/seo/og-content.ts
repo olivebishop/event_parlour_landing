@@ -18,6 +18,7 @@ export function getOgPaths(): string[] {
     "/why-us",
     "/contact",
     "/download",
+    "/spots",
     "/features",
     "/features/organizers",
     "/features/attendees",
@@ -49,6 +50,13 @@ export function getOgContent(path = ""): OgContent {
         title: "Talk to the Event Parlour team",
         description:
           "Get in touch for planning help, or find answers about ticketing and payouts.",
+      }
+    case "/spots":
+      return {
+        eyebrow: "Spots",
+        title: "Places to go this weekend",
+        description:
+          "Menus, deals and opening hours around Nairobi. Book a table, court or space with M-PESA.",
       }
     case "/download":
       return {
