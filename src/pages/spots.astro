@@ -1,0 +1,171 @@
+---
+import MarketingLayout from "@/src/layouts/MarketingLayout.astro"
+import { appHref } from "@/lib/app-url"
+import { PixelLabel } from "@/components/shared/pixel-label"
+import { MarketingCtaBanner } from "@/components/marketing/marketing-cta-banner"
+import {
+  SPOT_FAQ,
+  SPOT_OWNER_POINTS,
+  SPOT_OWNER_STEPS,
+} from "@/lib/spots-content"
+import { ArrowRight } from "lucide-react"
+import { SpotTypesScroller } from "@/components/spots/spot-types-scroller"
+
+const browseHref = appHref("/spots")
+const signUpHref = appHref("/auth/sign-up")
+
+// Shared with FeatureBlock so this page reads like the other feature pages.
+const chip =
+  "inline-block border border-border bg-muted px-2 py-1 text-xs text-foreground/80 transition-colors duration-200 hover:border-foreground/25 hover:text-foreground xs:px-2.5 xs:py-1.5 sm:px-3 sm:text-sm"
+const primaryButton =
+  "inline-flex h-10 items-center gap-2 bg-foreground px-4 font-body text-sm font-semibold text-background transition-[opacity,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:opacity-90 active:scale-[0.97]"
+// Outline variant of components/ui/button, as in the CTA banner's secondary action.
+const outlineButton =
+  "group inline-flex h-10 items-center gap-2 border border-border bg-background px-4 font-body text-sm font-semibold text-foreground transition-[background-color,border-color,transform] duration-150 ease-[cubic-bezier(0.23,1,0.32,1)] hover:border-foreground/40 hover:bg-accent active:scale-[0.97]"
+---
+
+<MarketingLayout path="/spots" breadcrumbs={[{ name: "Spots", path: "/spots" }]}>
+  <div class="overflow-x-clip bg-background">
+    <!-- Hero -->
+    <section class="pt-24 pb-2 sm:pt-28 sm:pb-4 md:pt-32 md:pb-6">
+      <div class="container mx-auto px-3 xs:px-4 sm:px-6">
+        <div class="mx-auto max-w-7xl">
+          <div class="max-w-3xl space-y-4 xs:space-y-5 sm:space-y-6">
+            <h1 class="font-heading text-[clamp(1.75rem,4.5vw,3.25rem)] font-bold leading-tight tracking-tight text-foreground">
+              Places to go this weekend, booked and paid by <span class="whitespace-nowrap">M-PESA.</span>
+            </h1>
+
+            <p class="max-w-xl text-[0.9375rem] leading-relaxed text-foreground/75 sm:text-base md:text-lg">
+              Chill spots, food spots, cafés, courts and venues around Nairobi, with menus, prices,
+              deals and opening hours. Reserve a table, book a court or hire a space from the
+              place's page.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <a href={browseHref} class={primaryButton}>Browse spots</a>
+              <a href="#owners" class={outlineButton}>
+                List your place
+                <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 ease-out group-hover:translate-x-0.5" aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- What each type of place gets -->
+    <section aria-labelledby="spot-types-heading" class="py-14 sm:py-20 md:py-28">
+      <div class="container mx-auto px-3 xs:px-4 sm:px-6">
+        <div class="mx-auto max-w-7xl">
+          <div class="max-w-2xl space-y-3">
+            <PixelLabel tone="soft" as="p">Every kind of place</PixelLabel>
+            <h2 id="spot-types-heading" class="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl md:text-4xl">
+              The page fits the place
+            </h2>
+            <p class="max-w-xl pt-1 font-body text-sm leading-relaxed text-foreground/75 sm:text-base">
+              A padel club never shows a menu, and a café never shows court slots. Pick your type
+              and your page shows only what your guests need.
+            </p>
+          </div>
+
+          <div class="mt-8 sm:mt-10">
+            <SpotTypesScroller client:visible />
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Owners -->
+    <section id="owners" aria-labelledby="spot-owners-heading" class="scroll-mt-24 py-14 sm:py-20 md:py-28">
+      <div class="container mx-auto px-3 xs:px-4 sm:px-6">
+        <div class="mx-auto max-w-7xl">
+          <div class="max-w-3xl space-y-3">
+            <PixelLabel tone="soft" as="p">For owners</PixelLabel>
+            <h2 id="spot-owners-heading" class="font-heading text-2xl font-bold leading-tight tracking-tight text-foreground sm:text-3xl md:text-4xl">
+              Have a place people visit? List it free.
+            </h2>
+            <p class="max-w-2xl pt-1 text-[0.9375rem] leading-relaxed text-foreground/75 sm:text-base md:text-lg">
+              Your spot runs from the workspace you already sell tickets from, and sits on your
+              storefront next to your events. Show your menu and prices, and every booking lands
+              in one list.
+            </p>
+          </div>
+
+          <ol class="mt-8 grid divide-y divide-dashed divide-border border border-dashed border-border sm:mt-10 md:grid-cols-3 md:divide-x md:divide-y-0">
+            {
+              SPOT_OWNER_STEPS.map((step, i) => (
+                <li class="flex flex-col gap-3 p-5 sm:p-6 md:p-7">
+                  <span class="font-numbers text-xs tabular-nums text-foreground/50">Step {i + 1}</span>
+                  <h3 class="font-heading text-lg font-semibold text-foreground sm:text-xl">{step.title}</h3>
+                  <p class="font-body text-sm leading-relaxed text-foreground/75">{step.body}</p>
+                </li>
+              ))
+            }
+          </ol>
+
+          <div class="flex flex-col gap-5 border border-t-0 border-dashed border-border p-5 sm:p-6 md:flex-row md:items-center md:justify-between md:p-7">
+            <ul class="flex flex-wrap gap-1.5 xs:gap-2">
+              {SPOT_OWNER_POINTS.map((c) => <li><span class={chip}>{c}</span></li>)}
+            </ul>
+            <a href={signUpHref} class={`${primaryButton} shrink-0 self-start md:self-auto`}>List your place</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ: same treatment as the home FAQ -->
+    <section aria-labelledby="spot-faq-heading" class="py-10 xs:py-12 sm:py-16">
+      <div class="container mx-auto px-3 xs:px-4 sm:px-6">
+        <div class="mx-auto max-w-7xl">
+          <div class="mb-6 flex flex-col gap-3 xs:mb-8 sm:mb-10 sm:flex-row sm:items-center">
+            <h2 id="spot-faq-heading" class="shrink-0 text-xl font-bold text-foreground xs:text-2xl sm:mr-4 sm:text-4xl">
+              Spots, answered
+            </h2>
+            <div class="hidden h-px flex-grow bg-gradient-to-r from-border to-foreground sm:block"></div>
+          </div>
+          <div class="space-y-2 xs:space-y-3 sm:space-y-4">
+            {
+              SPOT_FAQ.map((item) => (
+                <details class="group overflow-hidden border border-border bg-muted">
+                  <summary class="flex w-full cursor-pointer list-none items-center justify-between gap-4 p-3 text-left text-foreground transition-colors duration-200 hover:bg-muted/80 xs:p-4 sm:p-5 [&::-webkit-details-marker]:hidden">
+                    <h3 class="pr-2 text-sm xs:text-base sm:text-lg" style="font-family: inherit; font-weight: 500; line-height: inherit; letter-spacing: inherit; margin: 0;">
+                      {item.q}
+                    </h3>
+                    <svg aria-hidden="true" class="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-200 group-open:rotate-180 xs:h-5 xs:w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="m6 9 6 6 6-6"></path>
+                    </svg>
+                  </summary>
+                  <div class="bg-muted p-3 pt-0 text-xs leading-relaxed text-muted-foreground xs:p-4 xs:pt-0 xs:text-sm sm:p-5 sm:pt-0">
+                    {item.a}
+                  </div>
+                </details>
+              ))
+            }
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="spots-cta-heading" class="container mx-auto px-3 pb-16 xs:px-4 sm:px-6 sm:pb-20 md:pb-28">
+      <div class="mx-auto max-w-7xl">
+        <MarketingCtaBanner
+          id="spots-cta-heading"
+          eyebrow="Spots"
+          kicker="This weekend"
+          title="Find somewhere to go."
+          description="Menus, deals and opening hours for places around Nairobi. Book a table or a court in a few taps."
+          panelLine="Pay by M-PESA"
+          primaryHref={browseHref}
+          primaryLabel="Browse spots"
+          primaryExternal
+          secondaryHref={signUpHref}
+          secondaryLabel="List your place"
+          secondaryExternal
+          hint="Listing your place is free."
+        />
+      </div>
+    </section>
+  </div>
+</MarketingLayout>

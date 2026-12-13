@@ -87,6 +87,19 @@ const PAGES: Record<string, PageMeta> = {
       "event platform testimonials Kenya",
     ],
   },
+  "/spots": {
+    title: "Spots: Places to Go in Nairobi, Booked by M-PESA",
+    description:
+      "Chill spots, food spots, cafés, courts and venues in Nairobi with menus, deals and hours. Book a table, court or space with M-PESA. List your place free.",
+    keywords: [
+      "places to go in Nairobi",
+      "book a table Nairobi",
+      "padel court booking Nairobi",
+      "venues for hire Nairobi",
+      "things to do in Nairobi this weekend",
+      "restaurant deals Nairobi",
+    ],
+  },
   "/contact": {
     title: "Contact Event Parlour | Ticketing Help & FAQ",
     description:
