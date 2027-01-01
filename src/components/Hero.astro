@@ -1,4 +1,5 @@
 ---
+import { RollingText } from "@/components/ui/rolling-text"
 /**
  * Homepage hero. Static HTML (the LCP element ships no JS); only the rotating
  * word in the eyebrow hydrates.
@@ -95,7 +96,7 @@ const { eyebrow, words, headline, headlineLine2, description, cta } =
             "relative z-10 w-full max-w-none justify-center gap-3 px-6 sm:w-auto",
           )}
         >
-          <span>{cta}</span>
+          <RollingText>{cta}</RollingText>
           <span aria-hidden="true" class="font-numbers text-base leading-none">→</span>
         </a>
         </span>

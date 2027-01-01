@@ -3,6 +3,7 @@ import { Slot } from "@radix-ui/react-slot"
 import { cva, type VariantProps } from "class-variance-authority"
 
 import { cn } from "@/lib/utils"
+import { RollingText } from "./rolling-text"
 
 const buttonVariants = cva(
   "inline-flex items-center justify-center gap-2 whitespace-nowrap font-body font-medium transition-colors focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-4 [&_svg]:shrink-0 touch-manipulation",
@@ -41,17 +42,49 @@ export interface ButtonProps
   extends React.ButtonHTMLAttributes<HTMLButtonElement>,
     VariantProps<typeof buttonVariants> {
   asChild?: boolean
+  /** Opt out for controls with custom label animation. */
+  rolling?: boolean
+}
+
+function rollLabel(children: React.ReactNode) {
+  // Leave rich labels and composite controls intact. Only animate a plain text
+  // label; icons, badges, spinners and explicit RollingText stay unchanged.
+  const nodes = React.Children.toArray(children)
+  const labels = nodes.filter((child) => typeof child === "string" && child.trim())
+  if (labels.length !== 1 || nodes.some((child) => typeof child === "number")) {
+    return children
+  }
+  return React.Children.map(children, (child) =>
+    typeof child === "string" && child.trim()
+      ? <RollingText>{child}</RollingText>
+      : child,
+  )
 }
 
 const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
-  ({ className, variant, size, asChild = false, ...props }, ref) => {
+  ({ className, variant, size, asChild = false, rolling = true, children, ...props }, ref) => {
+    const shouldRoll = rolling && size !== "icon" && variant !== "link"
+    let content = children
+    if (shouldRoll) {
+      if (asChild) {
+        // Preserve the slotted element's props, key, ref, and event handlers.
+        if (React.isValidElement<{ children?: React.ReactNode }>(children) &&
+            (children.type === "a" || children.type === "button")) {
+          content = React.cloneElement(children, {}, rollLabel(children.props.children))
+        }
+      } else {
+        content = rollLabel(children)
+      }
+    }
     const Comp = asChild ? Slot : "button"
     return (
       <Comp
         className={cn(buttonVariants({ variant, size }), className)}
         ref={ref}
         {...props}
-      />
+      >
+        {content}
+      </Comp>
     )
   }
 )

@@ -129,17 +129,6 @@ function TextScramble({ children }: { children: string }) {
   );
 }
 
-function RollingText({ children }: { children: string }) {
-  return (
-    <span className="footer-rolling-text">
-      <span className="footer-rolling-text-copy">{children}</span>
-      <span className="footer-rolling-text-copy footer-rolling-text-copy--incoming" aria-hidden>
-        {children}
-      </span>
-    </span>
-  );
-}
-
 /** One footer-scoped hover listener; no motion library or per-link timers until hovered. */
 function useFooterScramble() {
   const ref = useRef<HTMLElement>(null);
@@ -377,7 +366,7 @@ const Footer = () => {
               size="sm"
               className="h-10 w-full rounded-none shadow-none sm:w-auto sm:min-w-[9.5rem]"
             >
-              <a href={listEventHref}><RollingText>List your event</RollingText></a>
+              <a href={listEventHref}>List your event</a>
             </Button>
             <Button
               asChild
@@ -385,7 +374,7 @@ const Footer = () => {
               size="sm"
               className="h-10 w-full rounded-none shadow-none sm:w-auto sm:min-w-[9.5rem]"
             >
-              <a href={exploreHref}><RollingText>Explore events</RollingText></a>
+              <a href={exploreHref}>Explore events</a>
             </Button>
           </div>
         </section>

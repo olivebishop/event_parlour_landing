@@ -1,4 +1,5 @@
 ---
+import { RollingText } from "@/components/ui/rolling-text"
 import BaseLayout from "@/src/layouts/BaseLayout.astro"
 import { buttonVariants } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
@@ -45,7 +46,7 @@ import { cn } from "@/lib/utils"
         Not every event is worth attending. This page is one of them.
       </h1>
       <a href="/" class={cn(buttonVariants({ size: "cta" }), "w-full max-w-[14.5rem] sm:w-auto")}>
-        Back to main page
+        <RollingText>Back to main page</RollingText>
       </a>
     </div>
   </main>

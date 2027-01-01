@@ -6,6 +6,7 @@ import { WindowsDesktop } from "@/components/download/windows-desktop"
 import { StageAtmosphere } from "@/components/download/stage-atmosphere"
 import { AppleLogo, WindowsLogo } from "@/components/download/os-icons"
 import { Button } from "@/components/ui/button"
+import { RollingText } from "@/components/ui/rolling-text"
 import {
   desktopDownloads,
   isBuildReady,
@@ -75,46 +76,41 @@ function DownloadButtons({
         {copy.builds.map((build, index) => {
           const ready = isBuildReady(build, release.available)
           const label = ready ? build.label : `${build.label}, soon`
-          const button = (
-            <Button
-              size="cta"
-              variant={index === 0 ? "default" : "outline"}
-              disabled={!ready}
-              className={cn(
-                "max-w-none justify-between gap-2 rounded-none px-3 shadow-none sm:min-w-[11.5rem] sm:gap-6 sm:px-5",
-                many
-                  ? "w-full min-w-0 flex-1 sm:w-auto sm:flex-none"
-                  : "w-auto",
-              )}
-            >
-              <span>
+          const labelContent = (
+            <>
+              <RollingText>
                 <span className="hidden sm:inline">
                   {label.startsWith("Download ") ? "Download " : null}
                 </span>
                 {label.replace(/^Download /, "")}
-              </span>
+              </RollingText>
               <span aria-hidden className="font-numbers text-base leading-none">
                 {ready ? "↓" : "·"}
               </span>
-            </Button>
+            </>
           )
 
           const wrapClass = many
             ? "min-w-0 flex-1 sm:flex-none"
             : "shrink-0"
 
-          if (!ready) {
-            return (
-              <div key={build.id} className={wrapClass}>
-                {button}
-              </div>
-            )
-          }
-
           return (
-            <a key={build.id} href={build.href} className={wrapClass}>
-              {button}
-            </a>
+            <div key={build.id} className={wrapClass}>
+              <Button
+                asChild={ready}
+                size="cta"
+                variant={index === 0 ? "default" : "outline"}
+                disabled={!ready || undefined}
+                className={cn(
+                  "max-w-none justify-between gap-2 rounded-none px-3 shadow-none sm:min-w-[11.5rem] sm:gap-6 sm:px-5",
+                  many
+                    ? "w-full min-w-0 flex-1 sm:w-auto sm:flex-none"
+                    : "w-auto",
+                )}
+              >
+                {ready ? <a href={build.href}>{labelContent}</a> : labelContent}
+              </Button>
+            </div>
           )
         })}
       </div>
