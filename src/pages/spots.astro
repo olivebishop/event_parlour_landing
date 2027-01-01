@@ -1,4 +1,5 @@
 ---
+import { RollingText } from "@/components/ui/rolling-text"
 import MarketingLayout from "@/src/layouts/MarketingLayout.astro"
 import { appHref } from "@/lib/app-url"
 import { PixelLabel } from "@/components/shared/pixel-label"
@@ -42,9 +43,9 @@ const outlineButton =
             </p>
 
             <div class="flex flex-wrap items-center gap-3 pt-2">
-              <a href={browseHref} class={primaryButton}>Browse spots</a>
+              <a href={browseHref} class={primaryButton}><RollingText>Browse spots</RollingText></a>
               <a href="#owners" class={outlineButton}>
-                List your place
+                <RollingText>List your place</RollingText>
                 <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 ease-out group-hover:translate-x-0.5" aria-hidden="true" />
               </a>
             </div>
@@ -110,7 +111,7 @@ const outlineButton =
             <ul class="flex flex-wrap gap-1.5 xs:gap-2">
               {SPOT_OWNER_POINTS.map((c) => <li><span class={chip}>{c}</span></li>)}
             </ul>
-            <a href={signUpHref} class={`${primaryButton} shrink-0 self-start md:self-auto`}>List your place</a>
+            <a href={signUpHref} class={`${primaryButton} shrink-0 self-start md:self-auto`}><RollingText>List your place</RollingText></a>
           </div>
         </div>
       </div>
