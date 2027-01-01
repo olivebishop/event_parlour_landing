@@ -259,8 +259,7 @@ const FooterContent = () => {
                 Tickets Events Vibes
               </PixelLabel>
               <p className="max-w-md font-body text-[0.9375rem] leading-relaxed text-foreground/75 sm:text-base">
-                Sell out the room. Check them in at the door. Payout when the
-                night ends.
+                Sell out the room. Check them in at the door. Get paid when tickets sell.
               </p>
             </div>
           </div>

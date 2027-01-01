@@ -97,15 +97,15 @@
         },
         {
           "question": "How much does Event Parlour charge organizers?",
-          "answer": "Free, registration-only events have no Event Parlour platform fee. Paid tickets carry a 5% platform fee per ticket sold, and payment-network charges are separate. Full details are on the pricing page at https://app.eventparlour.com/pricing"
+          "answer": "Free, registration-only events have no platform fee. Paid tickets have a standard 5% platform fee invoiced after the event; ticket money settles directly at checkout. Payment-network charges are separate. See https://app.eventparlour.com/pricing and https://app.eventparlour.com/legal/terms-of-service for details."
         },
         {
           "question": "Can I host free events or registration-only events?",
-          "answer": "Yes. You can run free, registration-only events with guest registration, and Event Parlour charges no platform fee on them."
+          "answer": "Yes. Free, registration-only events have no platform fee. Guests can register without an account through the organizer storefront."
         },
         {
           "question": "How do I purchase tickets?",
-          "answer": "Open https://app.eventparlour.com, browse events near you, and buy tickets directly from the event page. You can pay with M-PESA, and transfer a ticket to someone else if you can't attend."
+          "answer": "Browse events at https://app.eventparlour.com and sign in or create an account to purchase through the main app. An organizer's own event storefront also supports guest checkout. Pay with M-PESA where available, and transfer a ticket if you can't attend."
         },
         {
           "question": "Can I get a refund for my tickets?",
@@ -185,7 +185,7 @@
     "ExpandingCards": {
       "sectionLabel": "WHY EVENT PARLOUR",
       "title": "Everything you need to sell out, in one place",
-      "subtitle": "Ticketing, check-in, analytics and payouts in one workspace. Nothing to pay on free events, 5% per paid ticket.",
+      "subtitle": "Ticketing, check-in, analytics and billing in one workspace. Free events cost nothing; paid tickets have a standard 5% platform fee.",
       "mobileTapHint": "Tap a row to expand and read each benefit.",
       "cards": {
         "allInOne": {
@@ -202,7 +202,7 @@
         },
         "zeroFees": {
           "title": "Simple, Public Pricing",
-          "description": "Free events cost nothing. Paid tickets carry a 5% platform fee, so you keep 95% of every ticket before payment-network charges.",
+          "description": "Free events cost nothing. Paid tickets have a standard 5% platform fee, invoiced after the event. Payment-network charges are separate.",
           "stat": "5%",
           "statLabel": "Per paid ticket"
         },
@@ -214,16 +214,16 @@
         },
         "instantPayouts": {
           "title": "Money Goes Straight to You",
-          "description": "Ticket money goes to your registered payout destination. With M-PESA in KES, your 95% share is split out at checkout.",
-          "stat": "95%",
-          "statLabel": "Of every paid ticket"
+          "description": "KES M-PESA ticket payments go directly to your registered payout destination at checkout. Event Parlour invoices the platform fee after your event.",
+          "stat": "Direct",
+          "statLabel": "At checkout"
         }
       }
     },
     "FeaturesSection": {
       "sectionLabel": "DISTRIBUTION FIRST",
       "title": "Reach your audience, then manage everything",
-      "subtitle": "Get discovered by thousands of event-goers. Then use powerful tools to manage, analyze, and grow your events.",
+      "subtitle": "Get discovered by people looking for their next event. Then use powerful tools to manage, analyze, and grow your events.",
       "tabs": {
         "organizers": "For Organizers",
         "attendees": "For Attendees"
@@ -231,9 +231,9 @@
       "organizers": {
         "reach": {
           "label": "REACH YOUR AUDIENCE",
-          "title": "Get discovered by thousands of event-goers.",
-          "description": "Your events appear in our marketplace where active attendees search by category and location. No marketing needed. We bring the audience to you.",
-          "capabilities": ["Marketplace visibility", "Category-based discovery", "Location targeting", "Active attendee base"]
+          "title": "Get discovered by people looking for their next event.",
+          "description": "Your events appear in our marketplace where attendees can search by category and location. Share your listing to reach more people.",
+          "capabilities": ["Marketplace visibility", "Category-based discovery", "Location targeting", "Shareable event pages"]
         },
         "discovery": {
           "label": "GET FOUND BY THE RIGHT PEOPLE",
@@ -386,14 +386,14 @@
     "DistributionMetrics": {
       "title": "The marketplace where events get discovered",
       "subtitle": "List once and reach people who follow Event Parlour for their next night out",
-      "whatsappUsers": "860",
-      "whatsappUsersLabel": "WhatsApp Channel members",
-      "instagramFollowers": "4,321",
-      "instagramFollowersLabel": "Instagram followers",
-      "eventsHosted": "Growing",
-      "eventsHostedLabel": "Events in our marketplace",
-      "ticketsSold": "Growing",
-      "ticketsSoldLabel": "Tickets sold"
+      "whatsappUsers": "796",
+      "whatsappUsersLabel": "WhatsApp Channel followers · Dec 30, 2026",
+      "instagramFollowers": "4,352",
+      "instagramFollowersLabel": "Instagram followers · Dec 28, 2026",
+      "registeredAccounts": "245",
+      "registeredAccountsLabel": "Registered accounts · Dec 26, 2026",
+      "publishedSpots": "1",
+      "publishedSpotsLabel": "Published Spot · Dec 31, 2026"
     },
     "PlatformFeatures": {
       "index": {
@@ -413,7 +413,7 @@
         "primaryLabel": "Get started free",
         "secondaryLabel": "See organizer tools",
         "secondaryHref": "/features/organizers",
-        "hint": "Free to start · 5% on paid tickets"
+        "hint": "Free to start · standard 5% fee"
       },
       "distribution": {
         "navTitle": "Marketplace & updates",
@@ -442,15 +442,15 @@
         ]
       },
       "pricing": {
-        "navTitle": "Pricing & split pay",
-        "navDescription": "5% on paid tickets. Split payments, clear totals.",
-        "label": "5% TRANSPARENT",
-        "title": "Split payments, one clear fee.",
-        "description": "We take 5% on paid tickets. No hidden layers. Split payment flows, honest checkout totals, and revenue you can reconcile after the night.",
+        "navTitle": "Pricing & direct payouts",
+        "navDescription": "Standard 5% fee. Direct payouts, separate invoices.",
+        "label": "STANDARD PRICING",
+        "title": "Get paid at checkout. See fees clearly.",
+        "description": "For KES M-PESA tickets, money settles directly to your registered payout destination at checkout. The standard 5% platform fee is invoiced after the event; payment-network charges are separate.",
         "capabilities": [
-          "5% platform fee on paid tickets",
-          "Split payment support",
-          "Clear checkout totals",
+          "Standard 5% fee on paid tickets",
+          "Direct organizer payouts",
+          "Post-event fee invoices",
           "Billing & payout setup"
         ]
       },
@@ -496,13 +496,13 @@
     },
     "DownloadPage": {
       "metaTitle": "Download Event Parlour. Sell out from your desk.",
-      "metaDescription": "List events, sell tickets, and check people in from your Mac or Windows desk. Free to start. 5% on paid tickets.",
+      "metaDescription": "List events, sell tickets, and check people in from your Mac or Windows desk. Free to start. Standard 5% fee on paid tickets.",
       "cta": {
         "eyebrow": "Skip the wait",
         "kicker": "List today",
         "title": "Have a show to put on sale?",
         "description": "Publish in the browser now. Download the desktop app when you want sales and check-in on the dock.",
-        "panelLine": "Free to start. 5% on paid tickets.",
+        "panelLine": "Free to start. Standard 5% fee on paid tickets.",
         "primaryLabel": "List your event",
         "secondaryLabel": "See organizer features",
         "secondaryHref": "/features/organizers",
@@ -519,7 +519,7 @@
         "primaryLabel": "Create your event free",
         "secondaryLabel": "Explore features",
         "secondaryHref": "/features",
-        "hint": "Free to start. 5% only when you sell a paid ticket."
+        "hint": "Free to start. Standard 5% fee on paid tickets."
       }
     }
   }

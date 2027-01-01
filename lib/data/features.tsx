@@ -44,13 +44,13 @@ export const categories: Category[] = [
       {
         icon: <TrendingUp className="w-5 h-5" />,
         label: "REACH YOUR AUDIENCE",
-        title: "Get discovered by thousands of event-goers.",
-        description: "Your events appear in our marketplace where active attendees search by category and location. No marketing needed. We bring the audience to you.",
+        title: "Get discovered by people looking for their next event.",
+        description: "Your events appear in our marketplace where attendees can search by category and location. Share your listing to reach more people.",
         capabilities: [
           "Marketplace visibility",
           "Category-based discovery",
           "Location targeting",
-          "Active attendee base"
+          "Shareable event pages"
         ],
         image: "/images/workspace.webp"
       },

@@ -57,11 +57,11 @@ export const SPOT_TYPES = [
 export const SPOT_OWNER_STEPS = [
   {
     title: "Open your workspace",
-    body: "Sign up free on Event Parlour. The workspace you sell tickets from also runs your spot.",
+    body: "Sign up for free as an Organizer and open your workspace. Invite your team if you need help managing your place.",
   },
   {
     title: "Build your page",
-    body: "Go to Spot and pick your type. Add photos, opening hours, your menu or courts, and any deals.",
+    body: "In the sidebar, open Experiences → Manage. Create your Spot in the Page tab, pick your type and add photos, opening hours, menus, prices or courts, and deals.",
   },
   {
     title: "Take bookings",
@@ -71,6 +71,7 @@ export const SPOT_OWNER_STEPS = [
 
 export const SPOT_OWNER_POINTS = [
   "Listing is free",
+  "Standard 5% per paid booking, invoiced monthly",
   "Same workspace as your events",
   "Confirm or decline requests",
   "Table deposits and party size",
@@ -91,7 +92,11 @@ export const SPOT_FAQ = [
     a: "Up to 60 days ahead, and at least 30 minutes before the time you want. An unpaid court or session is held for 15 minutes.",
   },
   {
+    q: "How much does it cost to list a spot?",
+    a: "Listings are free. Event Parlour charges a 5% platform fee on paid reservations and bookings, invoiced monthly. Booking money goes directly to your registered Paybill, Till or bank. Complete KYC and register your payout destination before accepting paid bookings.",
+  },
+  {
     q: "How do I list my place?",
-    a: "Sign up on Event Parlour, open your workspace and go to Spot. Pick your type, fill in your page and switch it on. Listing your place is free.",
+    a: "Sign up as an Organizer, open your workspace, then go to Experiences → Manage. Create your Spot in the Page tab, choose your type, add your details and publish. Listing is free.",
   },
 ] as const

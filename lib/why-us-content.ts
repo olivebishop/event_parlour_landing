@@ -25,7 +25,7 @@ export const WHY_US_REASONS = [
   },
   {
     title: "Clear fees, free when the night is free",
-    body: "Free, registration-only events have no Event Parlour platform fee. Paid tickets carry a 5% platform fee per ticket sold; payment-network charges are separate. Organizers see the same numbers attendees pay.",
+    body: "Free, registration-only events have no Event Parlour platform fee. Paid tickets have a standard 5% platform fee invoiced after the event. Ticket money settles directly at checkout; payment-network charges are separate.",
   },
   {
     title: "One place for the team and the door",
