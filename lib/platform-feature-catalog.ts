@@ -23,8 +23,8 @@ export const platformFeatureCatalog: PlatformFeatureCatalogEntry[] = [
   {
     slug: "pricing",
     contentKey: "pricing",
-    navTitle: "Pricing & split pay",
-    navDescription: "5% on paid tickets. Split payments, clear totals.",
+    navTitle: "Pricing & direct payouts",
+    navDescription: "Standard 5% fee. Direct payouts, separate invoices.",
   },
   {
     slug: "tickets-and-channels",

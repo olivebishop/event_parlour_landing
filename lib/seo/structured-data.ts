@@ -73,7 +73,7 @@ function organization() {
       url: `${SITE_URL}/logo.png`,
     },
     alternateName: ["EventParlour", "eventparlour.com"],
-    slogan: "Sell out the room. Check them in at the door. Payout when the night ends.",
+    slogan: "Sell out the room. Check them in at the door. Get paid when tickets sell.",
     description: ORG_DESCRIPTION,
     knowsAbout: [
       "Event ticketing",
@@ -101,7 +101,7 @@ function ticketingService() {
     name: "Event ticketing and event management",
     serviceType: "Event ticketing",
     description:
-      "Sell event tickets online in Kenya with M-PESA checkout, door check-in, and live sales tracking. No platform fee on free registration-only events; 5% platform fee per paid ticket sold.",
+      "Sell event tickets online in Kenya with M-PESA checkout, door check-in, and live sales tracking. No platform fee on free registration-only events; standard 5% platform fee per paid ticket sold, invoiced after the event.",
     provider: { "@id": ORG_ID },
     brand: { "@id": ORG_ID },
     areaServed: [...AREA_SERVED, ...CITIES.map((name) => ({ "@type": "City", name }))],
@@ -139,7 +139,7 @@ function softwareApplication() {
       price: "0",
       priceCurrency: "KES",
       description:
-        "Free to start. No platform fee on free registration-only events; 5% platform fee per paid ticket sold. Payment-network charges are separate.",
+        "Free to start. No platform fee on free registration-only events; standard 5% platform fee per paid ticket sold, invoiced after the event. Payment-network charges are separate.",
       url: `${APP_URL}/pricing`,
     },
     publisher: { "@id": ORG_ID },

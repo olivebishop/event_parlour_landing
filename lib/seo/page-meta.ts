@@ -33,7 +33,7 @@ const PAGES: Record<string, PageMeta> = {
   "": {
     title: "Event Parlour: Sell Event Tickets in Kenya with M-PESA",
     description:
-      "Sell tickets online in Kenya. M-PESA checkout, door check-in and live sales in one place, from Nairobi to Mombasa. Free events are free; paid tickets are 5%.",
+      "Sell tickets online in Kenya with M-PESA, live sales and QR check-in. Free events cost nothing; the standard paid ticket fee is 5%.",
     keywords: [
       "sell event tickets online Kenya",
       "event ticketing platform Kenya",
@@ -46,7 +46,7 @@ const PAGES: Record<string, PageMeta> = {
   "/features": {
     title: "Event Ticketing & Management Features | Event Parlour",
     description:
-      "Every Event Parlour feature: marketplace discovery, your own storefront, 5% pricing, ticket transfers, QR entry, community promotion and geo analytics.",
+      "Discover Event Parlour features: marketplace, your own storefront, standard pricing, ticket transfers, QR entry, community promotion and analytics.",
     keywords: [
       "event management software features",
       "event ticketing features",
@@ -79,7 +79,7 @@ const PAGES: Record<string, PageMeta> = {
   "/why-us": {
     title: "Why Organizers Choose Event Parlour | Kenya Ticketing",
     description:
-      "Why organizers choose Event Parlour in Kenya: M-PESA ticketing, marketplace reach, 5% on paid tickets, and real notes from builders who tried it.",
+      "Why organizers choose Event Parlour in Kenya: M-PESA ticketing, marketplace reach, standard 5% paid-ticket fee, and real notes from builders who tried it.",
     keywords: [
       "why Event Parlour",
       "M-PESA ticketing platform Kenya",
@@ -109,7 +109,7 @@ const PAGES: Record<string, PageMeta> = {
   "/download": {
     title: "Event Parlour Desktop App for Mac & Windows",
     description:
-      "List events, sell tickets and check people in from your Mac or Windows desk with the Event Parlour desktop app. Free to start, 5% on paid tickets.",
+      "List events, sell tickets and check people in from your Mac or Windows desk with the Event Parlour desktop app. Free to start, standard 5% paid-ticket fee.",
     keywords: ["event management desktop app", "ticketing app for Mac", "ticketing app for Windows"],
   },
 }
@@ -129,9 +129,9 @@ const FEATURE_PAGES: Record<string, PageMeta> = {
     keywords: ["event team workspace", "event storefront page", "organizer storefront"],
   },
   "/features/pricing": {
-    title: "Event Ticketing Fees: 5% per Paid Ticket | Event Parlour",
+    title: "Event Ticketing Fees: Standard 5% | Event Parlour",
     description:
-      "Simple ticketing fees: no platform fee on free registration-only events and 5% per paid ticket sold. Split payments and clear totals for organizers.",
+      "Free event registration. Standard 5% fee per paid ticket, invoiced after the event. Direct payouts at checkout.",
     keywords: ["ticketing fees Kenya", "cheapest ticketing platform Kenya", "event ticketing pricing"],
   },
   "/features/tickets-and-channels": {

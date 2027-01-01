@@ -24,7 +24,7 @@ export const GET: APIRoute = () => {
     "",
     "> Event Parlour is an event ticketing and event management platform for Kenya. Organizers sell tickets online with M-PESA checkout, check guests in at the door, and track sales; attendees discover events and buy tickets.",
     "",
-    "Key facts: serves Kenya (Nairobi, Mombasa, Kisumu); Uganda, Rwanda and Tanzania are coming soon. Paid events in KES check out with M-PESA, with card payments where configured. No platform fee on free, registration-only events; 5% platform fee per paid ticket sold (payment-network charges separate). Physical, online and hybrid events.",
+    "Key facts: serves Kenya (Nairobi, Mombasa, Kisumu); Uganda, Rwanda and Tanzania are coming soon. Paid events in KES check out with M-PESA, with card payments where configured. No platform fee on free, registration-only events; standard 5% platform fee invoiced after the event, with direct settlement at checkout (payment-network charges separate). Spot listings are free; paid bookings carry a 5% platform fee invoiced monthly. Physical, online and hybrid events.",
     "",
     "## Pages",
     "",

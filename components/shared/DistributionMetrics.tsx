@@ -8,9 +8,9 @@ import {
   HugeiconsWhatsapp,
   HugeiconsInstagram,
   LsiconMarketplaceOutline,
-  HugeiconsTicket02,
 } from "./social-icons"
 import { cn } from "@/lib/utils"
+import { Users } from "lucide-react"
 import { MotionProvider } from "@/components/shared/motion-provider"
 
 const copy = content.DistributionMetrics
@@ -38,14 +38,14 @@ function DistributionMetricsContent() {
       label: copy.instagramFollowersLabel
     },
     {
-      icon: LsiconMarketplaceOutline,
-      value: copy.eventsHosted,
-      label: copy.eventsHostedLabel
+      icon: Users,
+      value: copy.registeredAccounts,
+      label: copy.registeredAccountsLabel
     },
     {
-      icon: HugeiconsTicket02,
-      value: copy.ticketsSold,
-      label: copy.ticketsSoldLabel
+      icon: LsiconMarketplaceOutline,
+      value: copy.publishedSpots,
+      label: copy.publishedSpotsLabel
     }
   ]
 

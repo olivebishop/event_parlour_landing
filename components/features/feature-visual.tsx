@@ -638,8 +638,7 @@ function PricingVisual() {
   const reduce = useReducedMotion()
   const [tierId, setTierId] = useState<(typeof PRICING_TIERS)[number]["id"]>("vip")
   const tier = PRICING_TIERS.find((t) => t.id === tierId) ?? PRICING_TIERS[2]
-  const keep = Math.round(tier.price * (1 - PLATFORM_FEE))
-  const fee = tier.price - keep
+  const fee = Math.round(tier.price * PLATFORM_FEE)
 
   return (
     <Stage>
@@ -647,10 +646,10 @@ function PricingVisual() {
         <div className="flex items-center justify-between border-b border-border px-3 py-2.5 sm:px-4">
           <span className="flex items-center gap-2 font-body text-xs font-medium">
             <CreditCard className="h-3.5 w-3.5" aria-hidden />
-            Split payment
+            Direct settlement
           </span>
           <span className="border border-border bg-foreground px-1.5 py-0.5 font-numbers text-[10px] font-medium tabular-nums text-background">
-            5% fee
+            Standard 5%
           </span>
         </div>
         <div className="space-y-3 p-3 sm:p-4">
@@ -727,8 +726,8 @@ function PricingVisual() {
               <m.div
                 key={tier.id}
                 className="h-full bg-foreground"
-                initial={reduce ? { width: "95%" } : { width: "0%" }}
-                animate={{ width: "95%" }}
+                initial={reduce ? { width: "100%" } : { width: "0%" }}
+                animate={{ width: "100%" }}
                 transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
               />
             </div>
@@ -736,16 +735,16 @@ function PricingVisual() {
             <div className="grid grid-cols-2 gap-2">
               <div className="border border-border bg-muted/40 px-3 py-2.5">
                 <p className="font-body text-[10px] uppercase tracking-wider text-foreground/60">
-                  You keep
+                  Paid to you at checkout
                 </p>
                 <NumberFlow
-                  value={0.95}
+                  value={1}
                   format={{ style: "percent", maximumFractionDigits: 0 }}
                   className="mt-1 block font-numbers text-lg font-semibold tabular-nums [line-height:0.85]"
                   animated={!reduce}
                 />
                 <NumberFlow
-                  value={keep}
+                  value={tier.price}
                   locales="en-KE"
                   format={{ useGrouping: true }}
                   prefix="KES "
@@ -755,7 +754,7 @@ function PricingVisual() {
               </div>
               <div className="border border-border bg-background px-3 py-2.5">
                 <p className="font-body text-[10px] uppercase tracking-wider text-foreground/60">
-                  Platform
+                  Fee invoiced later
                 </p>
                 <NumberFlow
                   value={PLATFORM_FEE}
@@ -774,6 +773,7 @@ function PricingVisual() {
               </div>
             </div>
           </NumberFlowGroup>
+          <p className="font-body text-[10px] leading-relaxed text-foreground/60">Illustrative KES M-PESA sale. Payment-network charges are separate.</p>
         </div>
       </Panel>
     </Stage>
@@ -1134,12 +1134,9 @@ const COMMUNITY_LOOPS = [
 ]
 
 const COMMUNITY_CHANNELS = [
-  { name: "Instagram", icon: Instagram, reach: "4.3k" },
-  { name: "WhatsApp", icon: MessageCircle, reach: "860" },
-  { name: "X", icon: TrendingUp, reach: "1.2k" },
-  { name: "Instagram", icon: Instagram, reach: "4.8k" },
-  { name: "WhatsApp", icon: MessageCircle, reach: "940" },
-  { name: "X", icon: TrendingUp, reach: "Live" },
+  { name: "Instagram", icon: Instagram, reach: "Social" },
+  { name: "WhatsApp", icon: MessageCircle, reach: "Channel" },
+  { name: "X", icon: TrendingUp, reach: "Social" },
 ] as const
 
 function CommunityChannelRow({

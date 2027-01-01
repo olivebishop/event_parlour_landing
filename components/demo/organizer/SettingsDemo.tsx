@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { Settings, Users, CreditCard, RefreshCw, DollarSign, TrendingUp, FileText, AlertCircle } from "lucide-react"
+import { Settings, Users, CreditCard, RefreshCw, DollarSign, TrendingUp, FileText } from "lucide-react"
 import { format } from "date-fns"
 
 const mockTransactions = [
@@ -18,7 +18,7 @@ const mockTransactions = [
     status: "completed",
     createdAt: new Date("2025-02-10T10:00:00Z"),
     providerReference: "REF123456",
-    organizerShare: "9500",
+    organizerShare: "10000",
     platformFee: "500",
     providerFee: "0",
   },
@@ -31,7 +31,7 @@ const mockTransactions = [
     status: "completed",
     createdAt: new Date("2025-02-09T14:30:00Z"),
     providerReference: "REF789012",
-    organizerShare: "3325",
+    organizerShare: "3500",
     platformFee: "175",
     providerFee: "0",
   },
@@ -44,21 +44,21 @@ const mockTransactions = [
     status: "pending",
     createdAt: new Date("2025-02-08T09:15:00Z"),
     providerReference: "REF345678",
-    organizerShare: "4750",
+    organizerShare: "0",
     platformFee: "250",
     providerFee: "0",
   },
 ]
 
 const mockMonthlyEarnings = [
-  { month: "January 2025", earnings: "245000", revenue: "250000", platformFees: "5000" },
+  { month: "January 2025", earnings: "237500", revenue: "250000", platformFees: "12500" },
   { month: "February 2025", earnings: "380000", revenue: "400000", platformFees: "20000" },
   { month: "March 2025", earnings: "190000", revenue: "200000", platformFees: "10000" },
 ]
 
 export default function SettingsDemo() {
   const [selectedTab, setSelectedTab] = useState<"general" | "community" | "team" | "billing">("general")
-  const [billingTab, setBillingTab] = useState<"overview" | "transactions" | "earnings" | "withdrawals">("overview")
+  const [billingTab, setBillingTab] = useState<"overview" | "transactions" | "earnings" | "payouts">("overview")
 
   const getStatusBadgeVariant = (status: string) => {
     switch (status) {
@@ -123,7 +123,7 @@ export default function SettingsDemo() {
                       <TabsTrigger value="overview">Overview</TabsTrigger>
                       <TabsTrigger value="transactions">Transactions</TabsTrigger>
                       <TabsTrigger value="earnings">Earnings</TabsTrigger>
-                      <TabsTrigger value="withdrawals">Withdrawals</TabsTrigger>
+                      <TabsTrigger value="payouts">Payouts</TabsTrigger>
                     </TabsList>
                     <Button variant="outline" size="sm">
                       <RefreshCw className="mr-2 h-4 w-4" />
@@ -149,14 +149,14 @@ export default function SettingsDemo() {
 
                       <Card>
                         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                          <CardTitle className="text-sm font-medium">Your Earnings</CardTitle>
+                          <CardTitle className="text-sm font-medium">Net after standard fees</CardTitle>
                           <TrendingUp className="h-4 w-4 text-muted-foreground" />
                         </CardHeader>
                         <CardContent>
                           <div className="text-2xl font-bold">
                             KES {Number.parseFloat("7790000").toLocaleString()}
                           </div>
-                          <p className="text-xs text-muted-foreground">After all fees</p>
+                          <p className="text-xs text-muted-foreground">Before external charges</p>
                         </CardContent>
                       </Card>
 
@@ -169,7 +169,7 @@ export default function SettingsDemo() {
                           <div className="text-2xl font-bold">
                             KES {Number.parseFloat("410000").toLocaleString()}
                           </div>
-                          <p className="text-xs text-muted-foreground"><span className="font-numbers tabular-nums">5%</span> commission</p>
+                          <p className="text-xs text-muted-foreground"><span className="font-numbers tabular-nums">5%</span> standard fee</p>
                         </CardContent>
                       </Card>
 
@@ -185,31 +185,31 @@ export default function SettingsDemo() {
                       </Card>
                     </div>
 
-                    {/* Balance Cards */}
+                    {/* Direct settlement and separate invoice example */}
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <Card className="border-primary/20">
                         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                          <CardTitle className="text-sm font-medium">Available Balance</CardTitle>
+                          <CardTitle className="text-sm font-medium">Settled to payout destination</CardTitle>
                           <DollarSign className="h-4 w-4 text-primary" />
                         </CardHeader>
                         <CardContent>
                           <div className="text-2xl font-bold text-primary">
-                            KES {Number.parseFloat("5000000").toLocaleString()}
+                            KES {Number.parseFloat("8200000").toLocaleString()}
                           </div>
-                          <p className="text-xs text-muted-foreground">Ready to withdraw</p>
+                          <p className="text-xs text-muted-foreground">Ticket money goes directly to you</p>
                         </CardContent>
                       </Card>
 
                       <Card>
                         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-                          <CardTitle className="text-sm font-medium">Total Withdrawn</CardTitle>
+                          <CardTitle className="text-sm font-medium">Invoiced platform fees</CardTitle>
                           <TrendingUp className="h-4 w-4 text-muted-foreground" />
                         </CardHeader>
                         <CardContent>
                           <div className="text-2xl font-bold">
-                            KES {Number.parseFloat("2790000").toLocaleString()}
+                            KES {Number.parseFloat("410000").toLocaleString()}
                           </div>
-                          <p className="text-xs text-muted-foreground">No pending withdrawals</p>
+                          <p className="text-xs text-muted-foreground">Event fees are invoiced after each event</p>
                         </CardContent>
                       </Card>
                     </div>
@@ -286,7 +286,7 @@ export default function SettingsDemo() {
                                     {payment.currency} {Number.parseFloat(payment.amount).toLocaleString()}
                                   </p>
                                   <p className="text-sm text-muted-foreground whitespace-nowrap">
-                                    Earnings: {payment.currency} {Number.parseFloat(payment.organizerShare).toLocaleString()}
+                                    Settled: {payment.currency} {Number.parseFloat(payment.organizerShare).toLocaleString()}
                                   </p>
                                 </div>
                                 {payment.status === "completed" && (
@@ -316,11 +316,11 @@ export default function SettingsDemo() {
                             <p className="text-2xl font-bold">KES 8,200,000</p>
                           </div>
                           <div className="p-4 border rounded-lg">
-                            <p className="text-sm text-muted-foreground mb-2">Platform Fees (5%)</p>
+                            <p className="text-sm text-muted-foreground mb-2">Standard Platform Fees (5%)</p>
                             <p className="text-2xl font-bold">KES 410,000</p>
                           </div>
                           <div className="p-4 border rounded-lg">
-                            <p className="text-sm text-muted-foreground mb-2">Your Earnings</p>
+                            <p className="text-sm text-muted-foreground mb-2">Net after standard fees</p>
                             <p className="text-2xl font-bold">KES 7,790,000</p>
                           </div>
                         </div>
@@ -328,18 +328,18 @@ export default function SettingsDemo() {
                     </Card>
                   </TabsContent>
 
-                  <TabsContent value="withdrawals" className="space-y-4">
+                  <TabsContent value="payouts" className="space-y-4">
                     <Card>
                       <CardHeader>
-                        <CardTitle>Withdrawals</CardTitle>
-                        <CardDescription>Manage your withdrawal requests</CardDescription>
+                        <CardTitle>Payout destination</CardTitle>
+                        <CardDescription>Register a Paybill, Till or bank account after completing KYC.</CardDescription>
                       </CardHeader>
                       <CardContent>
                         <div className="flex flex-col items-center justify-center py-12 text-center">
-                          <AlertCircle className="h-12 w-12 text-muted-foreground mb-4" />
-                          <h3 className="text-lg font-medium mb-2">No withdrawals yet</h3>
+                          <CreditCard className="h-12 w-12 text-muted-foreground mb-4" />
+                          <h3 className="text-lg font-medium mb-2">Direct payments at checkout</h3>
                           <p className="text-sm text-muted-foreground max-w-xs">
-                            Withdrawal functionality will be available soon
+                            Ticket money settles directly to your registered destination. The platform fee is invoiced separately after the event.
                           </p>
                         </div>
                       </CardContent>

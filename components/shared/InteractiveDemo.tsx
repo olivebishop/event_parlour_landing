@@ -1282,7 +1282,7 @@ function InteractiveDemoContent() {
             </h2>
             <p className="mx-auto max-w-xs px-2 font-body text-[0.9375rem] leading-relaxed text-foreground/70 xs:max-w-sm xs:text-base sm:max-w-xl sm:text-lg md:max-w-2xl dark:text-white/65">
               Experience our platform from both perspectives. Switch between
-              organizer and attendee views to see how we serve everyone.
+              organizer and attendee views. This interactive preview uses illustrative sample data, not actual platform performance.
             </p>
           </div>
         </ScrollReveal>
